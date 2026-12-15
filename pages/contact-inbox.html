@@ -1,0 +1,66 @@
+<div class="space-y-6">
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div>
+      <h1 class="text-xl font-bold text-slate-900 dark:text-white">Customer Contact Inbox</h1>
+      <p class="text-xs text-slate-500">Review support tickets, wholesale clinic requests, and delivery inquiries</p>
+    </div>
+    <button id="btn-mark-inbox-read" type="button" class="btn btn-secondary btn-sm">Mark All as Read</button>
+  </div>
+
+  <div class="card overflow-hidden">
+    <table id="table-contact-inbox" class="data-table w-full">
+      <thead>
+        <tr>
+          <th>Sender</th>
+          <th>Subject &amp; Preview</th>
+          <th>Date</th>
+          <th>Status</th>
+          <th class="text-right">Action</th>
+        </tr>
+      </thead>
+      <tbody id="contact-inbox-tbody">
+        <tr data-id="msg-01" data-sender="Karin Anindita" data-email="karin.anindita@gmail.com" data-phone="+62 812-7788-9911" data-subject="Question on pairing Retinol serum with AHA exfoliating toner" data-date="2026-10-02 18:30" data-status="Unread" data-message="Hello dr. Amalia team, I recently bought both your Retinol Peptide Serum and the BHA exfoliating solution. What is the recommended alternating schedule for sensitive combination skin?">
+          <td>
+            <div class="font-bold text-xs text-text">Karin Anindita</div>
+            <div class="text-[11px] text-muted">karin.anindita@gmail.com</div>
+          </td>
+          <td>
+            <div class="font-semibold text-xs text-text">Question on pairing Retinol serum with AHA exfoliating toner</div>
+            <div class="text-[11px] text-muted truncate max-w-md">Hello dr. Amalia team, I recently bought both your Retinol Peptide Serum and the BHA exfoliating solution. What is the recommended alternating schedule for sensitive combination skin?</div>
+          </td>
+          <td class="text-xs text-muted">2026-10-02 18:30</td>
+          <td><span class="badge badge-warning">Unread</span></td>
+          <td class="text-right"><button type="button" class="msg-view-btn btn btn-secondary btn-sm text-xs" data-id="msg-01">Read &amp; Reply</button></td>
+        </tr>
+
+        <tr data-id="msg-02" data-sender="B2B Procurement - Apotheke Aesthetics" data-email="procurement@apotheke.co.id" data-phone="+62 21-5544-2200" data-subject="Partnership inquiry for clinic supply in Surabaya" data-date="2026-10-01 14:15" data-status="Read" data-message="We operate 4 aesthetic clinics in East Java and would love to discuss wholesale retail distribution terms for your barrier repair product line.">
+          <td>
+            <div class="font-bold text-xs text-text">B2B Procurement - Apotheke Aesthetics</div>
+            <div class="text-[11px] text-muted">procurement@apotheke.co.id</div>
+          </td>
+          <td>
+            <div class="font-semibold text-xs text-text">Partnership inquiry for clinic supply in Surabaya</div>
+            <div class="text-[11px] text-muted truncate max-w-md">We operate 4 aesthetic clinics in East Java and would love to discuss wholesale retail distribution terms for your barrier repair product line.</div>
+          </td>
+          <td class="text-xs text-muted">2026-10-01 14:15</td>
+          <td><span class="badge badge-neutral">Read</span></td>
+          <td class="text-right"><button type="button" class="msg-view-btn btn btn-secondary btn-sm text-xs" data-id="msg-02">Read &amp; Reply</button></td>
+        </tr>
+
+        <tr data-id="msg-03" data-sender="Dimas Wicaksono" data-email="dimas.w@yahoo.com" data-phone="+62 856-1122-8877" data-subject="Delivery confirmation update for Order #ORD-20260928-091" data-date="2026-09-29 09:40" data-status="Replied" data-message="Package arrived in pristine packaging. Thank you for the quick customer service response!">
+          <td>
+            <div class="font-bold text-xs text-text">Dimas Wicaksono</div>
+            <div class="text-[11px] text-muted">dimas.w@yahoo.com</div>
+          </td>
+          <td>
+            <div class="font-semibold text-xs text-text">Delivery confirmation update for Order #ORD-20260928-091</div>
+            <div class="text-[11px] text-muted truncate max-w-md">Package arrived in pristine packaging. Thank you for the quick customer service response!</div>
+          </td>
+          <td class="text-xs text-muted">2026-09-29 09:40</td>
+          <td><span class="badge badge-success">Replied</span></td>
+          <td class="text-right"><button type="button" class="msg-view-btn btn btn-secondary btn-sm text-xs" data-id="msg-03">Read &amp; Reply</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

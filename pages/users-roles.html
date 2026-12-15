@@ -1,0 +1,155 @@
+<div class="space-y-6">
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div>
+      <h1 class="text-xl font-bold text-slate-900 dark:text-white">Admin Users &amp; RBAC Permissions</h1>
+      <p class="text-xs text-slate-500">Manage staff operators, POS cashiers, and Role-Based Access Control (RBAC) matrices</p>
+    </div>
+    <button id="btn-invite-admin" type="button" class="btn btn-primary btn-sm">
+      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+      <span>Invite Staff Member</span>
+    </button>
+  </div>
+
+  <div class="card overflow-hidden">
+    <table id="table-admin-users" class="data-table w-full">
+      <thead>
+        <tr>
+          <th>Staff Member</th>
+          <th>Role</th>
+          <th>2FA Security</th>
+          <th>Last Active</th>
+          <th>Status</th>
+          <th class="text-right">Action</th>
+        </tr>
+      </thead>
+      <tbody id="admin-users-tbody">
+        <tr data-id="u1" data-name="dr. Amalia Putri, Sp.KK" data-email="amalia.putri@auraglow.id" data-role="Super Admin" data-two-fa="Enabled" data-active="Just now" data-status="Active" data-avatar="assets/images/admin_avatar.jpg">
+          <td>
+            <div class="flex items-center gap-2.5">
+              <img src="assets/images/admin_avatar.jpg" alt="dr. Amalia Putri, Sp.KK" class="w-8 h-8 rounded-full object-cover border border-border shrink-0" />
+              <div>
+                <div class="font-bold text-xs text-text">dr. Amalia Putri, Sp.KK</div>
+                <div class="text-[11px] text-muted">amalia.putri@auraglow.id</div>
+              </div>
+            </div>
+          </td>
+          <td><span class="badge badge-primary">Super Admin</span></td>
+          <td><span class="badge badge-success">Enabled</span></td>
+          <td class="text-xs text-muted">Just now</td>
+          <td><span class="badge badge-success">Active</span></td>
+          <td class="text-right"><button type="button" class="usr-del-btn btn btn-ghost btn-sm text-rose-500 text-xs" data-id="u1">Remove</button></td>
+        </tr>
+
+        <tr data-id="u2" data-name="Fauzan Ramadhan" data-email="fauzan@auraglow.id" data-role="Store Manager" data-two-fa="Enabled" data-active="12 mins ago" data-status="Active" data-avatar="assets/images/admin_avatar.jpg">
+          <td>
+            <div class="flex items-center gap-2.5">
+              <img src="assets/images/admin_avatar.jpg" alt="Fauzan Ramadhan" class="w-8 h-8 rounded-full object-cover border border-border shrink-0" />
+              <div>
+                <div class="font-bold text-xs text-text">Fauzan Ramadhan</div>
+                <div class="text-[11px] text-muted">fauzan@auraglow.id</div>
+              </div>
+            </div>
+          </td>
+          <td><span class="badge badge-primary">Store Manager</span></td>
+          <td><span class="badge badge-success">Enabled</span></td>
+          <td class="text-xs text-muted">12 mins ago</td>
+          <td><span class="badge badge-success">Active</span></td>
+          <td class="text-right"><button type="button" class="usr-del-btn btn btn-ghost btn-sm text-rose-500 text-xs" data-id="u2">Remove</button></td>
+        </tr>
+
+        <tr data-id="u3" data-name="Citra Ayu Kasir" data-email="citra.pos@auraglow.id" data-role="POS Cashier" data-two-fa="Enabled" data-active="Online Terminal #01" data-status="Active" data-avatar="assets/images/admin_avatar.jpg">
+          <td>
+            <div class="flex items-center gap-2.5">
+              <img src="assets/images/admin_avatar.jpg" alt="Citra Ayu Kasir" class="w-8 h-8 rounded-full object-cover border border-border shrink-0" />
+              <div>
+                <div class="font-bold text-xs text-text">Citra Ayu Kasir</div>
+                <div class="text-[11px] text-muted">citra.pos@auraglow.id</div>
+              </div>
+            </div>
+          </td>
+          <td><span class="badge badge-primary">POS Cashier</span></td>
+          <td><span class="badge badge-success">Enabled</span></td>
+          <td class="text-xs text-muted">Online Terminal #01</td>
+          <td><span class="badge badge-success">Active</span></td>
+          <td class="text-right"><button type="button" class="usr-del-btn btn btn-ghost btn-sm text-rose-500 text-xs" data-id="u3">Remove</button></td>
+        </tr>
+
+        <tr data-id="u4" data-name="Nanda Editorial" data-email="nanda.cms@auraglow.id" data-role="Content Editor" data-two-fa="Pending" data-active="Yesterday" data-status="Active" data-avatar="assets/images/admin_avatar.jpg">
+          <td>
+            <div class="flex items-center gap-2.5">
+              <img src="assets/images/admin_avatar.jpg" alt="Nanda Editorial" class="w-8 h-8 rounded-full object-cover border border-border shrink-0" />
+              <div>
+                <div class="font-bold text-xs text-text">Nanda Editorial</div>
+                <div class="text-[11px] text-muted">nanda.cms@auraglow.id</div>
+              </div>
+            </div>
+          </td>
+          <td><span class="badge badge-primary">Content Editor</span></td>
+          <td><span class="badge badge-warning">Pending</span></td>
+          <td class="text-xs text-muted">Yesterday</td>
+          <td><span class="badge badge-success">Active</span></td>
+          <td class="text-right"><button type="button" class="usr-del-btn btn btn-ghost btn-sm text-rose-500 text-xs" data-id="u4">Remove</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card overflow-hidden">
+    <div class="card-header">
+      <div>
+        <h2 class="text-sm font-bold text-text">Role Permissions Matrix (RBAC)</h2>
+        <p class="text-xs text-muted">Granular module capabilities across administrative tiers</p>
+      </div>
+    </div>
+    <div class="table-container">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>System Module</th>
+            <th class="text-center">Super Admin</th>
+            <th class="text-center">Store Manager</th>
+            <th class="text-center">POS Cashier</th>
+            <th class="text-center">Content Editor</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="font-semibold text-xs">Moka POS Cashier &amp; Payments</td>
+            <td class="text-center text-emerald-600 font-bold">✓ Full</td>
+            <td class="text-center text-emerald-600 font-bold">✓ Full</td>
+            <td class="text-center text-emerald-600 font-bold">✓ Full</td>
+            <td class="text-center text-muted">—</td>
+          </tr>
+          <tr>
+            <td class="font-semibold text-xs">Loyalty Tiers &amp; Point Adjustments</td>
+            <td class="text-center text-emerald-600 font-bold">✓ Full</td>
+            <td class="text-center text-emerald-600 font-bold">✓ Full</td>
+            <td class="text-center text-amber-600 font-semibold">Redeem Only</td>
+            <td class="text-center text-muted">—</td>
+          </tr>
+          <tr>
+            <td class="font-semibold text-xs">Financial P&amp;L &amp; Expenses</td>
+            <td class="text-center text-emerald-600 font-bold">✓ Full</td>
+            <td class="text-center text-amber-600 font-semibold">View Only</td>
+            <td class="text-center text-muted">—</td>
+            <td class="text-center text-muted">—</td>
+          </tr>
+          <tr>
+            <td class="font-semibold text-xs">Blog, CMS &amp; FAQ Publishing</td>
+            <td class="text-center text-emerald-600 font-bold">✓ Full</td>
+            <td class="text-center text-emerald-600 font-bold">✓ Full</td>
+            <td class="text-center text-muted">—</td>
+            <td class="text-center text-emerald-600 font-bold">✓ Full</td>
+          </tr>
+          <tr>
+            <td class="font-semibold text-xs">JSON Backup &amp; System Settings</td>
+            <td class="text-center text-emerald-600 font-bold">✓ Full</td>
+            <td class="text-center text-muted">—</td>
+            <td class="text-center text-muted">—</td>
+            <td class="text-center text-muted">—</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

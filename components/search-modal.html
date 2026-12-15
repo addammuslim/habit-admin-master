@@ -1,0 +1,25 @@
+<div id="search-modal-backdrop" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-start justify-center pt-16 sm:pt-24 p-4">
+  <div id="search-modal-dialog" class="bg-surface border border-border rounded-2xl shadow-2xl w-full max-w-xl overflow-hidden animate-pop">
+    <div class="p-3.5 border-b border-border flex items-center gap-3">
+      <svg class="w-5 h-5 text-muted shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+      </svg>
+      <input
+        type="text"
+        id="spotlight-search-input"
+        placeholder="Cari produk, SKU, pesanan, pelanggan, atau menu halaman..."
+        class="w-full bg-transparent text-sm text-text outline-none placeholder:text-muted"
+      />
+      <button id="spotlight-close-btn" type="button" class="px-2 py-0.5 text-[11px] font-mono bg-surface-subtle border border-border rounded text-muted hover:text-text">
+        ESC
+      </button>
+    </div>
+
+    <div id="spotlight-results-container" class="max-h-96 overflow-y-auto p-3 space-y-4 text-xs"></div>
+
+    <div class="px-4 py-2.5 bg-surface-subtle border-t border-border flex items-center justify-between text-[11px] text-muted">
+      <span>Ketik untuk mencari instan di seluruh data toko</span>
+      <span class="font-mono">Ctrl + K</span>
+    </div>
+  </div>
+</div>

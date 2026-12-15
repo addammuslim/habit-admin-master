@@ -1,0 +1,8 @@
+{
+  "name": "Remix OmniAdmin Master Dashboard",
+  "description": "A premium, reusable, and lightweight admin dashboard template designed for fast, professional, and scalable client project deployment.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

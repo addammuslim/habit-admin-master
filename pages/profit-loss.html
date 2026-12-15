@@ -1,0 +1,62 @@
+<div class="space-y-6">
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div>
+      <h1 class="text-xl font-bold text-slate-900 dark:text-white">Profit &amp; Loss Statement (P&amp;L)</h1>
+      <p class="text-xs text-slate-500">Executive GAAP financial income statement, COGS deduction, and operating expense breakdown</p>
+    </div>
+    <button id="btn-export-pnl-csv" type="button" class="btn btn-secondary btn-sm">
+      <span>Export P&amp;L CSV</span>
+    </button>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="card p-5 border-l-4 border-l-primary">
+      <span class="text-xs uppercase font-bold text-muted block mb-1">Net Sales Revenue</span>
+      <div id="pnl-net-sales" class="text-xl font-bold text-text tabular-nums">Rp 311.297.900</div>
+    </div>
+    <div class="card p-5 border-l-4 border-l-amber-500">
+      <span class="text-xs uppercase font-bold text-muted block mb-1">Gross Profit</span>
+      <div id="pnl-gross-profit" class="text-xl font-bold text-amber-600 tabular-nums">Rp 196.609.200</div>
+    </div>
+    <div class="card p-5 border-l-4 border-l-rose-500">
+      <span class="text-xs uppercase font-bold text-muted block mb-1">Operating Expenses</span>
+      <div id="pnl-opex-total" class="text-xl font-bold text-rose-600 tabular-nums">Rp 31.850.000</div>
+    </div>
+    <div class="card p-5 border-l-4 border-l-emerald-500">
+      <span class="text-xs uppercase font-bold text-muted block mb-1">Net Income (Bottom Line)</span>
+      <div id="pnl-net-income" class="text-xl font-bold text-emerald-600 tabular-nums">Rp 164.759.200</div>
+    </div>
+  </div>
+
+  <div class="card overflow-hidden">
+    <div class="card-header bg-surface-subtle">
+      <div>
+        <h2 class="text-sm font-bold text-text">Income Statement — October 2026</h2>
+        <p class="text-xs text-muted">Consolidated Omnichannel + POS Operations</p>
+      </div>
+      <span class="badge badge-success"><span class="badge-dot"></span>GAAP Verified</span>
+    </div>
+    <div id="pnl-ledger-body" class="p-6 space-y-4 text-xs">
+      <div class="space-y-2">
+        <div class="font-bold uppercase text-primary text-[11px] tracking-wider">1. Operating Revenue</div>
+        <div class="flex justify-between py-1.5 border-b border-border"><span>Gross Omnichannel &amp; POS Sales</span><span class="font-mono font-semibold">Rp 327.682.000</span></div>
+        <div class="flex justify-between py-1.5 border-b border-border text-rose-500"><span>Less: Promotional Coupons &amp; Loyalty Redemptions</span><span class="font-mono">-Rp 16.384.100</span></div>
+        <div class="flex justify-between py-2 font-bold text-sm"><span>Net Revenue</span><span class="font-mono">Rp 311.297.900</span></div>
+      </div>
+      <div class="space-y-2 pt-3">
+        <div class="font-bold uppercase text-amber-600 text-[11px] tracking-wider">2. Cost of Goods Sold (COGS)</div>
+        <div class="flex justify-between py-1.5 border-b border-border text-rose-500"><span>Direct Product Inventory &amp; Packaging Cost</span><span class="font-mono">-Rp 114.688.700</span></div>
+        <div class="flex justify-between py-2 font-bold text-sm"><span>Gross Profit (63% Margin)</span><span class="font-mono text-amber-600">Rp 196.609.200</span></div>
+      </div>
+      <div class="space-y-2 pt-3">
+        <div class="font-bold uppercase text-rose-600 text-[11px] tracking-wider">3. Operating Expenses (OpEx)</div>
+        <div class="flex justify-between py-1 border-b border-border/60 text-muted"><span>Meta Ads &amp; Instagram Promotion Campaign Oct</span><span class="font-mono">-Rp 14.500.000</span></div>
+        <div class="flex justify-between py-1 border-b border-border/60 text-muted"><span>Cloud Infrastructure &amp; High-Performance CDN</span><span class="font-mono">-Rp 2.850.000</span></div>
+        <div class="flex justify-between py-1 border-b border-border/60 text-muted"><span>Eco-Friendly Custom Embossed Packaging Boxes</span><span class="font-mono">-Rp 6.200.000</span></div>
+        <div class="flex justify-between py-1 border-b border-border/60 text-muted"><span>Warehouse Logistics &amp; Courier Surcharge Buffer</span><span class="font-mono">-Rp 3.400.000</span></div>
+        <div class="flex justify-between py-1 border-b border-border/60 text-muted"><span>Laboratory Stability &amp; Microbiological Testing</span><span class="font-mono">-Rp 4.900.000</span></div>
+        <div class="flex justify-between py-3 mt-2 bg-emerald-500/10 px-4 rounded-xl border border-emerald-500/20 font-black text-base text-emerald-600"><span>Net Income (EBITDA / Bottom Line)</span><span class="font-mono">Rp 164.759.200</span></div>
+      </div>
+    </div>
+  </div>
+</div>

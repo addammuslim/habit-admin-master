@@ -1,0 +1,99 @@
+<div class="space-y-6">
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div>
+      <h1 class="text-xl font-bold text-slate-900 dark:text-white">Operational Expense Manager</h1>
+      <p class="text-xs text-slate-500">Track marketing campaigns, cloud hosting, packaging, and logistics disbursements</p>
+    </div>
+    <button id="btn-log-expense" type="button" class="btn btn-primary btn-sm">
+      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+      <span>Log Expense</span>
+    </button>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+    <div class="card p-5">
+      <span class="text-xs uppercase font-bold text-muted block mb-1">Total Monthly OpEx</span>
+      <div id="exp-kpi-total" class="text-xl font-bold text-rose-600 tabular-nums">Rp 31.850.000</div>
+    </div>
+    <div class="card p-5">
+      <span class="text-xs uppercase font-bold text-muted block mb-1">Approved Entries</span>
+      <div id="exp-kpi-count" class="text-xl font-bold text-text tabular-nums">5</div>
+    </div>
+    <div class="card p-5">
+      <span class="text-xs uppercase font-bold text-muted block mb-1">Top Spend Category</span>
+      <div id="exp-kpi-topcat" class="text-xl font-bold text-primary">Marketing</div>
+    </div>
+  </div>
+
+  <div class="card overflow-hidden">
+    <table id="table-expenses" class="data-table w-full">
+      <thead>
+        <tr>
+          <th>Expense Description</th>
+          <th>Category</th>
+          <th>Date</th>
+          <th>Amount</th>
+          <th>Status</th>
+          <th class="text-right">Action</th>
+        </tr>
+      </thead>
+      <tbody id="expenses-tbody">
+        <tr data-id="exp-01" data-name="Meta Ads &amp; Instagram Promotion Campaign Oct" data-category="Marketing" data-amount="14500000" data-date="2026-10-01" data-notes="Paid via corporate credit card for Q4 conversion funnel." data-status="Approved">
+          <td>
+            <div class="font-semibold text-xs text-text">Meta Ads &amp; Instagram Promotion Campaign Oct</div>
+            <div class="text-[11px] text-muted">Paid via corporate credit card for Q4 conversion funnel.</div>
+          </td>
+          <td><span class="badge badge-neutral">Marketing</span></td>
+          <td class="text-xs text-muted tabular-nums">2026-10-01</td>
+          <td data-order="14500000" class="font-bold text-xs text-rose-600 tabular-nums">Rp 14.500.000</td>
+          <td><span class="badge badge-success">Approved</span></td>
+          <td class="text-right"><button type="button" class="exp-del-btn btn btn-ghost btn-sm text-rose-500 text-xs" data-id="exp-01">Delete</button></td>
+        </tr>
+        <tr data-id="exp-02" data-name="Cloud Infrastructure &amp; High-Performance CDN" data-category="Hosting" data-amount="2850000" data-date="2026-10-01" data-notes="Monthly static hosting &amp; global CDN edge cache." data-status="Approved">
+          <td>
+            <div class="font-semibold text-xs text-text">Cloud Infrastructure &amp; High-Performance CDN</div>
+            <div class="text-[11px] text-muted">Monthly static hosting &amp; global CDN edge cache.</div>
+          </td>
+          <td><span class="badge badge-neutral">Hosting</span></td>
+          <td class="text-xs text-muted tabular-nums">2026-10-01</td>
+          <td data-order="2850000" class="font-bold text-xs text-rose-600 tabular-nums">Rp 2.850.000</td>
+          <td><span class="badge badge-success">Approved</span></td>
+          <td class="text-right"><button type="button" class="exp-del-btn btn btn-ghost btn-sm text-rose-500 text-xs" data-id="exp-02">Delete</button></td>
+        </tr>
+        <tr data-id="exp-03" data-name="Eco-Friendly Custom Embossed Packaging Boxes" data-category="Packaging" data-amount="6200000" data-date="2026-09-28" data-notes="3,000 units FSC certified mailer boxes." data-status="Approved">
+          <td>
+            <div class="font-semibold text-xs text-text">Eco-Friendly Custom Embossed Packaging Boxes</div>
+            <div class="text-[11px] text-muted">3,000 units FSC certified mailer boxes.</div>
+          </td>
+          <td><span class="badge badge-neutral">Packaging</span></td>
+          <td class="text-xs text-muted tabular-nums">2026-09-28</td>
+          <td data-order="6200000" class="font-bold text-xs text-rose-600 tabular-nums">Rp 6.200.000</td>
+          <td><span class="badge badge-success">Approved</span></td>
+          <td class="text-right"><button type="button" class="exp-del-btn btn btn-ghost btn-sm text-rose-500 text-xs" data-id="exp-03">Delete</button></td>
+        </tr>
+        <tr data-id="exp-04" data-name="Warehouse Logistics &amp; Courier Surcharge Buffer" data-category="Shipping" data-amount="3400000" data-date="2026-09-25" data-notes="Pre-paid corporate shipping account top-up." data-status="Approved">
+          <td>
+            <div class="font-semibold text-xs text-text">Warehouse Logistics &amp; Courier Surcharge Buffer</div>
+            <div class="text-[11px] text-muted">Pre-paid corporate shipping account top-up.</div>
+          </td>
+          <td><span class="badge badge-neutral">Shipping</span></td>
+          <td class="text-xs text-muted tabular-nums">2026-09-25</td>
+          <td data-order="3400000" class="font-bold text-xs text-rose-600 tabular-nums">Rp 3.400.000</td>
+          <td><span class="badge badge-success">Approved</span></td>
+          <td class="text-right"><button type="button" class="exp-del-btn btn btn-ghost btn-sm text-rose-500 text-xs" data-id="exp-04">Delete</button></td>
+        </tr>
+        <tr data-id="exp-05" data-name="Laboratory Stability &amp; Microbiological Testing" data-category="Operational" data-amount="4900000" data-date="2026-09-20" data-notes="Batch verification at accredited dermatology testing facility." data-status="Approved">
+          <td>
+            <div class="font-semibold text-xs text-text">Laboratory Stability &amp; Microbiological Testing</div>
+            <div class="text-[11px] text-muted">Batch verification at accredited dermatology testing facility.</div>
+          </td>
+          <td><span class="badge badge-neutral">Operational</span></td>
+          <td class="text-xs text-muted tabular-nums">2026-09-20</td>
+          <td data-order="4900000" class="font-bold text-xs text-rose-600 tabular-nums">Rp 4.900.000</td>
+          <td><span class="badge badge-success">Approved</span></td>
+          <td class="text-right"><button type="button" class="exp-del-btn btn btn-ghost btn-sm text-rose-500 text-xs" data-id="exp-05">Delete</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

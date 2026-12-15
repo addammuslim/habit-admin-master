@@ -1,0 +1,202 @@
+<div class="space-y-6">
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div>
+      <h1 class="text-xl font-bold text-slate-900 dark:text-white">Sales &amp; Daily Financial Reports</h1>
+      <p class="text-xs text-slate-500">Granular 31-day transaction ledger, payment method breakdown, and profit exports</p>
+    </div>
+    <div class="flex items-center gap-2">
+      <select id="rep-month-select" class="form-select text-xs py-1.5 w-44 font-semibold">
+        <option value="2026-10">October 2026 (Current)</option>
+        <option value="2026-09">September 2026</option>
+        <option value="2026-08">August 2026</option>
+      </select>
+      <button id="btn-export-report-csv" type="button" class="btn btn-primary btn-sm">
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+        <span>Export Monthly CSV</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="card p-5">
+      <span class="text-xs font-semibold uppercase text-muted block mb-1">Monthly Gross Revenue</span>
+      <div id="rep-kpi-revenue" class="text-xl font-bold text-text tabular-nums">Rp 327.682.000</div>
+      <span class="text-[11px] text-emerald-600 font-semibold mt-1 inline-block">+18.2% vs Sep 2026</span>
+    </div>
+    <div class="card p-5">
+      <span class="text-xs font-semibold uppercase text-muted block mb-1">Total Orders Processed</span>
+      <div id="rep-kpi-orders" class="text-xl font-bold text-primary tabular-nums">1.015</div>
+      <span id="rep-kpi-items" class="text-[11px] text-muted mt-1 inline-block">1.827 items sold</span>
+    </div>
+    <div class="card p-5">
+      <span class="text-xs font-semibold uppercase text-muted block mb-1">Total COGS + Expenses</span>
+      <div id="rep-kpi-costs" class="text-xl font-bold text-rose-600 tabular-nums">Rp 173.671.460</div>
+      <span class="text-[11px] text-muted mt-1 inline-block">53% cost ratio</span>
+    </div>
+    <div class="card p-5">
+      <span class="text-xs font-semibold uppercase text-muted block mb-1">Net Profit Generated</span>
+      <div id="rep-kpi-profit" class="text-xl font-bold text-emerald-600 tabular-nums">Rp 137.626.440</div>
+      <span class="text-[11px] text-emerald-600 font-semibold mt-1 inline-block">Healthy 42%+ Net Margin</span>
+    </div>
+  </div>
+
+  <!-- Payment Channel Breakdown -->
+  <div class="card p-5">
+    <h2 class="text-sm font-bold text-text mb-3">Payment Channels Performance</h2>
+    <div id="rep-payment-channels" class="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs">
+      <div class="rep-channel-card p-3 bg-surface-subtle rounded-xl border border-border" data-name="QRIS Payment" data-pct="42%" data-ratio="0.42">
+        <div class="text-muted mb-1">QRIS Payment</div>
+        <div class="font-bold text-text tabular-nums">Rp 137.626.440</div>
+        <div class="text-[11px] text-primary font-semibold mt-0.5">42% share</div>
+      </div>
+      <div class="rep-channel-card p-3 bg-surface-subtle rounded-xl border border-border" data-name="Virtual Account" data-pct="28%" data-ratio="0.28">
+        <div class="text-muted mb-1">Virtual Account</div>
+        <div class="font-bold text-text tabular-nums">Rp 91.750.960</div>
+        <div class="text-[11px] text-primary font-semibold mt-0.5">28% share</div>
+      </div>
+      <div class="rep-channel-card p-3 bg-surface-subtle rounded-xl border border-border" data-name="Bank Transfer" data-pct="15%" data-ratio="0.15">
+        <div class="text-muted mb-1">Bank Transfer</div>
+        <div class="font-bold text-text tabular-nums">Rp 49.152.300</div>
+        <div class="text-[11px] text-primary font-semibold mt-0.5">15% share</div>
+      </div>
+      <div class="rep-channel-card p-3 bg-surface-subtle rounded-xl border border-border" data-name="Credit Card / EDC" data-pct="10%" data-ratio="0.10">
+        <div class="text-muted mb-1">Credit Card / EDC</div>
+        <div class="font-bold text-text tabular-nums">Rp 32.768.200</div>
+        <div class="text-[11px] text-primary font-semibold mt-0.5">10% share</div>
+      </div>
+      <div class="rep-channel-card p-3 bg-surface-subtle rounded-xl border border-border" data-name="Cash / COD" data-pct="5%" data-ratio="0.05">
+        <div class="text-muted mb-1">Cash / COD</div>
+        <div class="font-bold text-text tabular-nums">Rp 16.384.100</div>
+        <div class="text-[11px] text-primary font-semibold mt-0.5">5% share</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 31-day Daily Ledger -->
+  <div class="card overflow-hidden">
+    <div class="card-header">
+      <h2 class="text-sm font-bold text-slate-900 dark:text-white">Daily Transaction Breakdown</h2>
+    </div>
+    <table id="table-daily-reports" class="data-table w-full">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Orders</th>
+          <th>Items Sold</th>
+          <th>Gross Revenue</th>
+          <th>Discounts</th>
+          <th>COGS</th>
+          <th>Expenses</th>
+          <th class="text-right">Net Profit</th>
+        </tr>
+      </thead>
+      <tbody id="daily-reports-tbody">
+        <tr data-day-number="1" data-date="1 October 2026" data-orders="27" data-items-sold="49" data-revenue="8687000" data-discount="434350" data-shipping="378000" data-cogs="3040450" data-expenses="1563660" data-net-profit="3648540">
+          <td class="font-semibold text-xs" data-order="1">1 October 2026</td><td class="tabular-nums text-xs">27</td><td class="tabular-nums text-xs">49</td><td class="tabular-nums text-xs font-semibold" data-order="8687000">Rp 8.687.000</td><td class="tabular-nums text-xs text-rose-500">-Rp 434.350</td><td class="tabular-nums text-xs text-muted">Rp 3.040.450</td><td class="tabular-nums text-xs text-muted">Rp 1.563.660</td><td class="text-right tabular-nums text-xs font-bold text-emerald-600" data-order="3648540">Rp 3.648.540</td>
+        </tr>
+        <tr data-day-number="2" data-date="2 October 2026" data-orders="30" data-items-sold="54" data-revenue="9694000" data-discount="484700" data-shipping="420000" data-cogs="3392900" data-expenses="1744920" data-net-profit="4071480">
+          <td class="font-semibold text-xs" data-order="2">2 October 2026</td><td class="tabular-nums text-xs">30</td><td class="tabular-nums text-xs">54</td><td class="tabular-nums text-xs font-semibold" data-order="9694000">Rp 9.694.000</td><td class="tabular-nums text-xs text-rose-500">-Rp 484.700</td><td class="tabular-nums text-xs text-muted">Rp 3.392.900</td><td class="tabular-nums text-xs text-muted">Rp 1.744.920</td><td class="text-right tabular-nums text-xs font-bold text-emerald-600" data-order="4071480">Rp 4.071.480</td>
+        </tr>
+        <tr data-day-number="3" data-date="3 October 2026" data-orders="44" data-items-sold="79" data-revenue="14221000" data-discount="711050" data-shipping="616000" data-cogs="4977350" data-expenses="2559780" data-net-profit="5972820">
+          <td class="font-semibold text-xs" data-order="3">3 October 2026</td><td class="tabular-nums text-xs">44</td><td class="tabular-nums text-xs">79</td><td class="tabular-nums text-xs font-semibold" data-order="14221000">Rp 14.221.000</td><td class="tabular-nums text-xs text-rose-500">-Rp 711.050</td><td class="tabular-nums text-xs text-muted">Rp 4.977.350</td><td class="tabular-nums text-xs text-muted">Rp 2.559.780</td><td class="text-right tabular-nums text-xs font-bold text-emerald-600" data-order="5972820">Rp 5.972.820</td>
+        </tr>
+        <tr data-day-number="4" data-date="4 October 2026" data-orders="46" data-items-sold="83" data-revenue="14908000" data-discount="745400" data-shipping="644000" data-cogs="5217800" data-expenses="2683440" data-net-profit="6261360">
+          <td class="font-semibold text-xs" data-order="4">4 October 2026</td><td class="tabular-nums text-xs">46</td><td class="tabular-nums text-xs">83</td><td class="tabular-nums text-xs font-semibold" data-order="14908000">Rp 14.908.000</td><td class="tabular-nums text-xs text-rose-500">-Rp 745.400</td><td class="tabular-nums text-xs text-muted">Rp 5.217.800</td><td class="tabular-nums text-xs text-muted">Rp 2.683.440</td><td class="text-right tabular-nums text-xs font-bold text-emerald-600" data-order="6261360">Rp 6.261.360</td>
+        </tr>
+        <tr data-day-number="5" data-date="5 October 2026" data-orders="27" data-items-sold="49" data-revenue="8675000" data-discount="433750" data-shipping="378000" data-cogs="3036250" data-expenses="1561500" data-net-profit="3643500">
+          <td class="font-semibold text-xs" data-order="5">5 October 2026</td><td class="tabular-nums text-xs">27</td><td class="tabular-nums text-xs">49</td><td class="tabular-nums text-xs font-semibold" data-order="8675000">Rp 8.675.000</td><td class="tabular-nums text-xs text-rose-500">-Rp 433.750</td><td class="tabular-nums text-xs text-muted">Rp 3.036.250</td><td class="tabular-nums text-xs text-muted">Rp 1.561.500</td><td class="text-right tabular-nums text-xs font-bold text-emerald-600" data-order="3643500">Rp 3.643.500</td>
+        </tr>
+        <tr data-day-number="6" data-date="6 October 2026" data-orders="30" data-items-sold="54" data-revenue="9682000" data-discount="484100" data-shipping="420000" data-cogs="3388700" data-expenses="1742760" data-net-profit="4066440">
+          <td class="font-semibold text-xs" data-order="6">6 October 2026</td><td class="tabular-nums text-xs">30</td><td class="tabular-nums text-xs">54</td><td class="tabular-nums text-xs font-semibold" data-order="9682000">Rp 9.682.000</td><td class="tabular-nums text-xs text-rose-500">-Rp 484.100</td><td class="tabular-nums text-xs text-muted">Rp 3.388.700</td><td class="tabular-nums text-xs text-muted">Rp 1.742.760</td><td class="text-right tabular-nums text-xs font-bold text-emerald-600" data-order="4066440">Rp 4.066.440</td>
+        </tr>
+        <tr data-day-number="7" data-date="7 October 2026" data-orders="33" data-items-sold="59" data-revenue="10689000" data-discount="534450" data-shipping="462000" data-cogs="3741150" data-expenses="1924020" data-net-profit="4489380">
+          <td class="font-semibold text-xs" data-order="7">7 October 2026</td><td class="tabular-nums text-xs">33</td><td class="tabular-nums text-xs">59</td><td class="tabular-nums text-xs font-semibold" data-order="10689000">Rp 10.689.000</td><td class="tabular-nums text-xs text-rose-500">-Rp 534.450</td><td class="tabular-nums text-xs text-muted">Rp 3.741.150</td><td class="tabular-nums text-xs text-muted">Rp 1.924.020</td><td class="text-right tabular-nums text-xs font-bold text-emerald-600" data-order="4489380">Rp 4.489.380</td>
+        </tr>
+        <tr data-day-number="8" data-date="8 October 2026" data-orders="24" data-items-sold="43" data-revenue="7856000" data-discount="392800" data-shipping="336000" data-cogs="2749600" data-expenses="1414080" data-net-profit="3299520">
+          <td class="font-semibold text-xs" data-order="8">8 October 2026</td><td class="tabular-nums text-xs">24</td><td class="tabular-nums text-xs">43</td><td class="tabular-nums text-xs font-semibold" data-order="7856000">Rp 7.856.000</td><td class="tabular-nums text-xs text-rose-500">-Rp 392.800</td><td class="tabular-nums text-xs text-muted">Rp 2.749.600</td><td class="tabular-nums text-xs text-muted">Rp 1.414.080</td><td class="text-right tabular-nums text-xs font-bold text-emerald-600" data-order="3299520">Rp 3.299.520</td>
+        </tr>
+        <tr data-day-number="9" data-date="9 October 2026" data-orders="27" data-items-sold="49" data-revenue="8663000" data-discount="433150" data-shipping="378000" data-cogs="3032050" data-expenses="1559340" data-net-profit="3638460">
+          <td class="font-semibold text-xs" data-order="9">9 October 2026</td><td class="tabular-nums text-xs">27</td><td class="tabular-nums text-xs">49</td><td class="tabular-nums text-xs font-semibold" data-order="8663000">Rp 8.663.000</td><td class="tabular-nums text-xs text-rose-500">-Rp 433.150</td><td class="tabular-nums text-xs text-muted">Rp 3.032.050</td><td class="tabular-nums text-xs text-muted">Rp 1.559.340</td><td class="text-right tabular-nums text-xs font-bold text-emerald-600" data-order="3638460">Rp 3.638.460</td>
+        </tr>
+        <tr data-day-number="10" data-date="10 October 2026" data-orders="43" data-items-sold="77" data-revenue="13830000" data-discount="691500" data-shipping="602000" data-cogs="4840500" data-expenses="2489400" data-net-profit="5808600">
+          <td class="font-semibold text-xs" data-order="10">10 October 2026</td><td class="tabular-nums text-xs">43</td><td class="tabular-nums text-xs">77</td><td class="tabular-nums text-xs font-semibold" data-order="13830000">Rp 13.830.000</td><td class="tabular-nums text-xs text-rose-500">-Rp 691.500</td><td class="tabular-nums text-xs text-muted">Rp 4.840.500</td><td class="tabular-nums text-xs text-muted">Rp 2.489.400</td><td class="text-right tabular-nums text-xs font-bold text-emerald-600" data-order="5808600">Rp 5.808.600</td>
+        </tr>
+        <tr data-day-number="11" data-date="11 October 2026" data-orders="45" data-items-sold="81" data-revenue="14517000" data-discount="725850" data-shipping="630000" data-cogs="5080950" data-expenses="2613060" data-net-profit="6097140">
+          <td class="font-semibold text-xs" data-order="11">11 October 2026</td><td class="tabular-nums text-xs">45</td><td class="tabular-nums text-xs">81</td><td class="tabular-nums text-xs font-semibold" data-order="14517000">Rp 14.517.000</td><td class="tabular-nums text-xs text-rose-500">-Rp 725.850</td><td class="tabular-nums text-xs text-muted">Rp 5.080.950</td><td class="tabular-nums text-xs text-muted">Rp 2.613.060</td><td class="text-right tabular-nums text-xs font-bold text-emerald-600" data-order="6097140">Rp 6.097.140</td>
+        </tr>
+        <tr data-day-number="12" data-date="12 October 2026" data-orders="24" data-items-sold="43" data-revenue="7844000" data-discount="392200" data-shipping="336000" data-cogs="2745400" data-expenses="1411920" data-net-profit="3294480">
+          <td class="font-semibold text-xs" data-order="12">12 October 2026</td><td class="tabular-nums text-xs">24</td><td class="tabular-nums text-xs">43</td><td class="tabular-nums text-xs font-semibold" data-order="7844000">Rp 7.844.000</td><td class="tabular-nums text-xs text-rose-500">-Rp 392.200</td><td class="tabular-nums text-xs text-muted">Rp 2.745.400</td><td class="tabular-nums text-xs text-muted">Rp 1.411.920</td><td class="text-right tabular-nums text-xs font-bold text-emerald-600" data-order="3294480">Rp 3.294.480</td>
+        </tr>
+        <tr data-day-number="13" data-date="13 October 2026" data-orders="27" data-items-sold="49" data-revenue="8651000" data-discount="432550" data-shipping="378000" data-cogs="3027850" data-expenses="1557180" data-net-profit="3633420">
+          <td class="font-semibold text-xs" data-order="13">13 October 2026</td><td class="tabular-nums text-xs">27</td><td class="tabular-nums text-xs">49</td><td class="tabular-nums text-xs font-semibold" data-order="8651000">Rp 8.651.000</td><td class="tabular-nums text-xs text-rose-500">-Rp 432.550</td><td class="tabular-nums text-xs text-muted">Rp 3.027.850</td><td class="tabular-nums text-xs text-muted">Rp 1.557.180</td><td class="text-right tabular-nums text-xs font-bold text-emerald-600" data-order="3633420">Rp 3.633.420</td>
+        </tr>
+        <tr data-day-number="14" data-date="14 October 2026" data-orders="30" data-items-sold="54" data-revenue="9658000" data-discount="482900" data-shipping="420000" data-cogs="3380300" data-expenses="1738440" data-net-profit="4056360">
+          <td class="font-semibold text-xs" data-order="14">14 October 2026</td><td class="tabular-nums text-xs">30</td><td class="tabular-nums text-xs">54</td><td class="tabular-nums text-xs font-semibold" data-order="9658000">Rp 9.658.000</td><td class="tabular-nums text-xs text-rose-500">-Rp 482.900</td><td class="tabular-nums text-xs text-muted">Rp 3.380.300</td><td class="tabular-nums text-xs text-muted">Rp 1.738.440</td><td class="text-right tabular-nums text-xs font-bold text-emerald-600" data-order="4056360">Rp 4.056.360</td>
+        </tr>
+        <tr data-day-number="15" data-date="15 October 2026" data-orders="33" data-items-sold="59" data-revenue="10665000" data-discount="533250" data-shipping="462000" data-cogs="3732750" data-expenses="1919700" data-net-profit="4479300">
+          <td class="font-semibold text-xs" data-order="15">15 October 2026</td><td class="tabular-nums text-xs">33</td><td class="tabular-nums text-xs">59</td><td class="tabular-nums text-xs font-semibold" data-order="10665000">Rp 10.665.000</td><td class="tabular-nums text-xs text-rose-500">-Rp 533.250</td><td class="tabular-nums text-xs text-muted">Rp 3.732.750</td><td class="tabular-nums text-xs text-muted">Rp 1.919.700</td><td class="text-right tabular-nums text-xs font-bold text-emerald-600" data-order="4479300">Rp 4.479.300</td>
+        </tr>
+        <tr data-day-number="16" data-date="16 October 2026" data-orders="24" data-items-sold="43" data-revenue="7832000" data-discount="391600" data-shipping="336000" data-cogs="2741200" data-expenses="1409760" data-net-profit="3289440">
+          <td class="font-semibold text-xs" data-order="16">16 October 2026</td><td class="tabular-nums text-xs">24</td><td class="tabular-nums text-xs">43</td><td class="tabular-nums text-xs font-semibold" data-order="7832000">Rp 7.832.000</td><td class="tabular-nums text-xs text-rose-500">-Rp 391.600</td><td class="tabular-nums text-xs text-muted">Rp 2.741.200</td><td class="tabular-nums text-xs text-muted">Rp 1.409.760</td><td class="text-right tabular-nums text-xs font-bold text-emerald-600" data-order="3289440">Rp 3.289.440</td>
+        </tr>
+        <tr data-day-number="17" data-date="17 October 2026" data-orders="42" data-items-sold="76" data-revenue="13639000" data-discount="681950" data-shipping="588000" data-cogs="4773650" data-expenses="2455020" data-net-profit="5728380">
+          <td class="font-semibold text-xs" data-order="17">17 October 2026</td><td class="tabular-nums text-xs">42</td><td class="tabular-nums text-xs">76</td><td class="tabular-nums text-xs font-semibold" data-order="13639000">Rp 13.639.000</td><td class="tabular-nums text-xs text-rose-500">-Rp 681.950</td><td class="tabular-nums text-xs text-muted">Rp 4.773.650</td><td class="tabular-nums text-xs text-muted">Rp 2.455.020</td><td class="text-right tabular-nums text-xs font-bold text-emerald-600" data-order="5728380">Rp 5.728.380</td>
+        </tr>
+        <tr data-day-number="18" data-date="18 October 2026" data-orders="44" data-items-sold="79" data-revenue="14126000" data-discount="706300" data-shipping="616000" data-cogs="4944100" data-expenses="2542680" data-net-profit="5932920">
+          <td class="font-semibold text-xs" data-order="18">18 October 2026</td><td class="tabular-nums text-xs">44</td><td class="tabular-nums text-xs">79</td><td class="tabular-nums text-xs font-semibold" data-order="14126000">Rp 14.126.000</td><td class="tabular-nums text-xs text-rose-500">-Rp 706.300</td><td class="tabular-nums text-xs text-muted">Rp 4.944.100</td><td class="tabular-nums text-xs text-muted">Rp 2.542.680</td><td class="text-right tabular-nums text-xs font-bold text-emerald-600" data-order="5932920">Rp 5.932.920</td>
+        </tr>
+        <tr data-day-number="19" data-date="19 October 2026" data-orders="33" data-items-sold="59" data-revenue="10653000" data-discount="532650" data-shipping="462000" data-cogs="3728550" data-expenses="1917540" data-net-profit="4474260">
+          <td class="font-semibold text-xs" data-order="19">19 October 2026</td><td class="tabular-nums text-xs">33</td><td class="tabular-nums text-xs">59</td><td class="tabular-nums text-xs font-semibold" data-order="10653000">Rp 10.653.000</td><td class="tabular-nums text-xs text-rose-500">-Rp 532.650</td><td class="tabular-nums text-xs text-muted">Rp 3.728.550</td><td class="tabular-nums text-xs text-muted">Rp 1.917.540</td><td class="text-right tabular-nums text-xs font-bold text-emerald-600" data-order="4474260">Rp 4.474.260</td>
+        </tr>
+        <tr data-day-number="20" data-date="20 October 2026" data-orders="24" data-items-sold="43" data-revenue="7820000" data-discount="391000" data-shipping="336000" data-cogs="2737000" data-expenses="1407600" data-net-profit="3284400">
+          <td class="font-semibold text-xs" data-order="20">20 October 2026</td><td class="tabular-nums text-xs">24</td><td class="tabular-nums text-xs">43</td><td class="tabular-nums text-xs font-semibold" data-order="7820000">Rp 7.820.000</td><td class="tabular-nums text-xs text-rose-500">-Rp 391.000</td><td class="tabular-nums text-xs text-muted">Rp 2.737.000</td><td class="tabular-nums text-xs text-muted">Rp 1.407.600</td><td class="text-right tabular-nums text-xs font-bold text-emerald-600" data-order="3284400">Rp 3.284.400</td>
+        </tr>
+        <tr data-day-number="21" data-date="21 October 2026" data-orders="27" data-items-sold="49" data-revenue="8827000" data-discount="441350" data-shipping="378000" data-cogs="3089450" data-expenses="1588860" data-net-profit="3707340">
+          <td class="font-semibold text-xs" data-order="21">21 October 2026</td><td class="tabular-nums text-xs">27</td><td class="tabular-nums text-xs">49</td><td class="tabular-nums text-xs font-semibold" data-order="8827000">Rp 8.827.000</td><td class="tabular-nums text-xs text-rose-500">-Rp 441.350</td><td class="tabular-nums text-xs text-muted">Rp 3.089.450</td><td class="tabular-nums text-xs text-muted">Rp 1.588.860</td><td class="text-right tabular-nums text-xs font-bold text-emerald-600" data-order="3707340">Rp 3.707.340</td>
+        </tr>
+        <tr data-day-number="22" data-date="22 October 2026" data-orders="30" data-items-sold="54" data-revenue="9634000" data-discount="481700" data-shipping="420000" data-cogs="3371900" data-expenses="1734120" data-net-profit="4046280">
+          <td class="font-semibold text-xs" data-order="22">22 October 2026</td><td class="tabular-nums text-xs">30</td><td class="tabular-nums text-xs">54</td><td class="tabular-nums text-xs font-semibold" data-order="9634000">Rp 9.634.000</td><td class="tabular-nums text-xs text-rose-500">-Rp 481.700</td><td class="tabular-nums text-xs text-muted">Rp 3.371.900</td><td class="tabular-nums text-xs text-muted">Rp 1.734.120</td><td class="text-right tabular-nums text-xs font-bold text-emerald-600" data-order="4046280">Rp 4.046.280</td>
+        </tr>
+        <tr data-day-number="23" data-date="23 October 2026" data-orders="33" data-items-sold="59" data-revenue="10641000" data-discount="532050" data-shipping="462000" data-cogs="3724350" data-expenses="1915380" data-net-profit="4469220">
+          <td class="font-semibold text-xs" data-order="23">23 October 2026</td><td class="tabular-nums text-xs">33</td><td class="tabular-nums text-xs">59</td><td class="tabular-nums text-xs font-semibold" data-order="10641000">Rp 10.641.000</td><td class="tabular-nums text-xs text-rose-500">-Rp 532.050</td><td class="tabular-nums text-xs text-muted">Rp 3.724.350</td><td class="tabular-nums text-xs text-muted">Rp 1.915.380</td><td class="text-right tabular-nums text-xs font-bold text-emerald-600" data-order="4469220">Rp 4.469.220</td>
+        </tr>
+        <tr data-day-number="24" data-date="24 October 2026" data-orders="41" data-items-sold="74" data-revenue="13248000" data-discount="662400" data-shipping="574000" data-cogs="4636800" data-expenses="2384640" data-net-profit="5564160">
+          <td class="font-semibold text-xs" data-order="24">24 October 2026</td><td class="tabular-nums text-xs">41</td><td class="tabular-nums text-xs">74</td><td class="tabular-nums text-xs font-semibold" data-order="13248000">Rp 13.248.000</td><td class="tabular-nums text-xs text-rose-500">-Rp 662.400</td><td class="tabular-nums text-xs text-muted">Rp 4.636.800</td><td class="tabular-nums text-xs text-muted">Rp 2.384.640</td><td class="text-right tabular-nums text-xs font-bold text-emerald-600" data-order="5564160">Rp 5.564.160</td>
+        </tr>
+        <tr data-day-number="25" data-date="25 October 2026" data-orders="43" data-items-sold="77" data-revenue="13935000" data-discount="696750" data-shipping="602000" data-cogs="4877250" data-expenses="2508300" data-net-profit="5852700">
+          <td class="font-semibold text-xs" data-order="25">25 October 2026</td><td class="tabular-nums text-xs">43</td><td class="tabular-nums text-xs">77</td><td class="tabular-nums text-xs font-semibold" data-order="13935000">Rp 13.935.000</td><td class="tabular-nums text-xs text-rose-500">-Rp 696.750</td><td class="tabular-nums text-xs text-muted">Rp 4.877.250</td><td class="tabular-nums text-xs text-muted">Rp 2.508.300</td><td class="text-right tabular-nums text-xs font-bold text-emerald-600" data-order="5852700">Rp 5.852.700</td>
+        </tr>
+        <tr data-day-number="26" data-date="26 October 2026" data-orders="30" data-items-sold="54" data-revenue="9622000" data-discount="481100" data-shipping="420000" data-cogs="3367700" data-expenses="1731960" data-net-profit="4041240">
+          <td class="font-semibold text-xs" data-order="26">26 October 2026</td><td class="tabular-nums text-xs">30</td><td class="tabular-nums text-xs">54</td><td class="tabular-nums text-xs font-semibold" data-order="9622000">Rp 9.622.000</td><td class="tabular-nums text-xs text-rose-500">-Rp 481.100</td><td class="tabular-nums text-xs text-muted">Rp 3.367.700</td><td class="tabular-nums text-xs text-muted">Rp 1.731.960</td><td class="text-right tabular-nums text-xs font-bold text-emerald-600" data-order="4041240">Rp 4.041.240</td>
+        </tr>
+        <tr data-day-number="27" data-date="27 October 2026" data-orders="33" data-items-sold="59" data-revenue="10629000" data-discount="531450" data-shipping="462000" data-cogs="3720150" data-expenses="1913220" data-net-profit="4464180">
+          <td class="font-semibold text-xs" data-order="27">27 October 2026</td><td class="tabular-nums text-xs">33</td><td class="tabular-nums text-xs">59</td><td class="tabular-nums text-xs font-semibold" data-order="10629000">Rp 10.629.000</td><td class="tabular-nums text-xs text-rose-500">-Rp 531.450</td><td class="tabular-nums text-xs text-muted">Rp 3.720.150</td><td class="tabular-nums text-xs text-muted">Rp 1.913.220</td><td class="text-right tabular-nums text-xs font-bold text-emerald-600" data-order="4464180">Rp 4.464.180</td>
+        </tr>
+        <tr data-day-number="28" data-date="28 October 2026" data-orders="24" data-items-sold="43" data-revenue="7796000" data-discount="389800" data-shipping="336000" data-cogs="2728600" data-expenses="1403280" data-net-profit="3274320">
+          <td class="font-semibold text-xs" data-order="28">28 October 2026</td><td class="tabular-nums text-xs">24</td><td class="tabular-nums text-xs">43</td><td class="tabular-nums text-xs font-semibold" data-order="7796000">Rp 7.796.000</td><td class="tabular-nums text-xs text-rose-500">-Rp 389.800</td><td class="tabular-nums text-xs text-muted">Rp 2.728.600</td><td class="tabular-nums text-xs text-muted">Rp 1.403.280</td><td class="text-right tabular-nums text-xs font-bold text-emerald-600" data-order="3274320">Rp 3.274.320</td>
+        </tr>
+        <tr data-day-number="29" data-date="29 October 2026" data-orders="27" data-items-sold="49" data-revenue="8803000" data-discount="440150" data-shipping="378000" data-cogs="3081050" data-expenses="1584540" data-net-profit="3697260">
+          <td class="font-semibold text-xs" data-order="29">29 October 2026</td><td class="tabular-nums text-xs">27</td><td class="tabular-nums text-xs">49</td><td class="tabular-nums text-xs font-semibold" data-order="8803000">Rp 8.803.000</td><td class="tabular-nums text-xs text-rose-500">-Rp 440.150</td><td class="tabular-nums text-xs text-muted">Rp 3.081.050</td><td class="tabular-nums text-xs text-muted">Rp 1.584.540</td><td class="text-right tabular-nums text-xs font-bold text-emerald-600" data-order="3697260">Rp 3.697.260</td>
+        </tr>
+        <tr data-day-number="30" data-date="30 October 2026" data-orders="30" data-items-sold="54" data-revenue="9610000" data-discount="480500" data-shipping="420000" data-cogs="3363500" data-expenses="1729800" data-net-profit="4036200">
+          <td class="font-semibold text-xs" data-order="30">30 October 2026</td><td class="tabular-nums text-xs">30</td><td class="tabular-nums text-xs">54</td><td class="tabular-nums text-xs font-semibold" data-order="9610000">Rp 9.610.000</td><td class="tabular-nums text-xs text-rose-500">-Rp 480.500</td><td class="tabular-nums text-xs text-muted">Rp 3.363.500</td><td class="tabular-nums text-xs text-muted">Rp 1.729.800</td><td class="text-right tabular-nums text-xs font-bold text-emerald-600" data-order="4036200">Rp 4.036.200</td>
+        </tr>
+        <tr data-day-number="31" data-date="31 October 2026" data-orders="40" data-items-sold="72" data-revenue="12857000" data-discount="642850" data-shipping="560000" data-cogs="4499950" data-expenses="2314260" data-net-profit="5399940">
+          <td class="font-semibold text-xs" data-order="31">31 October 2026</td><td class="tabular-nums text-xs">40</td><td class="tabular-nums text-xs">72</td><td class="tabular-nums text-xs font-semibold" data-order="12857000">Rp 12.857.000</td><td class="tabular-nums text-xs text-rose-500">-Rp 642.850</td><td class="tabular-nums text-xs text-muted">Rp 4.499.950</td><td class="tabular-nums text-xs text-muted">Rp 2.314.260</td><td class="text-right tabular-nums text-xs font-bold text-emerald-600" data-order="5399940">Rp 5.399.940</td>
+        </tr>
+      </tbody>
+      <tfoot id="daily-reports-tfoot">
+        <tr class="bg-surface-subtle font-bold text-xs">
+          <td>31-Day Total</td>
+          <td>1.015</td>
+          <td>1.827</td>
+          <td>Rp 327.682.000</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td class="text-right text-emerald-600">Rp 137.626.440</td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,87 @@
+<div class="space-y-6">
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div>
+      <h1 class="text-xl font-bold text-slate-900 dark:text-white">JSON Backup &amp; LocalStorage Recovery</h1>
+      <p class="text-xs text-slate-500">Download full snapshots of products, POS orders, loyalty tiers, and settings</p>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <button id="btn-backup-reset-demo" type="button" class="btn btn-secondary btn-sm text-rose-600">Reset Demo Data</button>
+      <label class="btn btn-secondary btn-sm cursor-pointer">
+        <span>Restore JSON File</span>
+        <input type="file" id="backup-restore-input" accept=".json,application/json" class="hidden" />
+      </label>
+      <button id="btn-generate-backup" type="button" class="btn btn-primary btn-sm">
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+        <span>Export Snapshot JSON</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="card p-5">
+      <span class="text-xs uppercase font-bold text-muted block mb-1">Storage Engine</span>
+      <div class="text-lg font-bold text-text">HTML5 LocalStorage</div>
+      <div class="text-[11px] text-emerald-600 mt-1">100% Client-Side Persistence</div>
+    </div>
+    <div class="card p-5">
+      <span class="text-xs uppercase font-bold text-muted block mb-1">Tracked Datasets</span>
+      <div class="text-lg font-bold text-primary tabular-nums">11 Modules</div>
+      <div class="text-[11px] text-muted mt-1">Products, Orders, Loyalty, CMS</div>
+    </div>
+    <div class="card p-5">
+      <span class="text-xs uppercase font-bold text-muted block mb-1">Snapshots History</span>
+      <div id="bk-kpi-count" class="text-lg font-bold text-text tabular-nums">3</div>
+      <div class="text-[11px] text-muted mt-1">Ready for instant rollback</div>
+    </div>
+    <div class="card p-5">
+      <span class="text-xs uppercase font-bold text-muted block mb-1">Last Export</span>
+      <div id="bk-kpi-last" class="text-sm font-bold text-text font-mono mt-1">2026-10-02 02:00:14</div>
+      <div class="text-[11px] text-muted mt-1">Verified Integrity</div>
+    </div>
+  </div>
+
+  <div class="card overflow-hidden">
+    <table id="table-backups" class="data-table w-full">
+      <thead>
+        <tr>
+          <th>Snapshot Filename</th>
+          <th>Date Created</th>
+          <th>Size</th>
+          <th>Modules</th>
+          <th>Type</th>
+          <th>Status</th>
+          <th class="text-right">Action</th>
+        </tr>
+      </thead>
+      <tbody id="backups-tbody">
+        <tr data-id="bk-01" data-filename="auramaster_snapshot_2026-10-02.json" data-date="2026-10-02 02:00:14" data-size="142 KB" data-tables-count="11" data-type="Automatic" data-status="Completed">
+          <td class="font-mono font-bold text-xs text-primary">auramaster_snapshot_2026-10-02.json</td>
+          <td class="text-xs text-muted">2026-10-02 02:00:14</td>
+          <td class="font-mono text-xs">142 KB</td>
+          <td class="text-xs">11 modules</td>
+          <td><span class="badge badge-neutral">Automatic</span></td>
+          <td><span class="badge badge-success">Completed</span></td>
+          <td class="text-right"><button type="button" class="bk-dl-btn btn btn-secondary btn-sm text-xs" data-name="auramaster_snapshot_2026-10-02.json">Download JSON</button></td>
+        </tr>
+        <tr data-id="bk-02" data-filename="auramaster_snapshot_2026-10-01.json" data-date="2026-10-01 02:00:10" data-size="138 KB" data-tables-count="11" data-type="Automatic" data-status="Completed">
+          <td class="font-mono font-bold text-xs text-primary">auramaster_snapshot_2026-10-01.json</td>
+          <td class="text-xs text-muted">2026-10-01 02:00:10</td>
+          <td class="font-mono text-xs">138 KB</td>
+          <td class="text-xs">11 modules</td>
+          <td><span class="badge badge-neutral">Automatic</span></td>
+          <td><span class="badge badge-success">Completed</span></td>
+          <td class="text-right"><button type="button" class="bk-dl-btn btn btn-secondary btn-sm text-xs" data-name="auramaster_snapshot_2026-10-01.json">Download JSON</button></td>
+        </tr>
+        <tr data-id="bk-03" data-filename="auramaster_manual_pre_release_v2.json" data-date="2026-09-28 15:22:45" data-size="129 KB" data-tables-count="11" data-type="Manual" data-status="Completed">
+          <td class="font-mono font-bold text-xs text-primary">auramaster_manual_pre_release_v2.json</td>
+          <td class="text-xs text-muted">2026-09-28 15:22:45</td>
+          <td class="font-mono text-xs">129 KB</td>
+          <td class="text-xs">11 modules</td>
+          <td><span class="badge badge-neutral">Manual</span></td>
+          <td><span class="badge badge-success">Completed</span></td>
+          <td class="text-right"><button type="button" class="bk-dl-btn btn btn-secondary btn-sm text-xs" data-name="auramaster_manual_pre_release_v2.json">Download JSON</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

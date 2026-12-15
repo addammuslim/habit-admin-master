@@ -1,0 +1,30 @@
+
+# =====================================
+# AURAMASTER BACKEND ACCESS CONTROL
+# Apache 2.4+
+# =====================================
+
+<IfModule mod_authz_core.c>
+
+    # Blokir akses langsung ke seluruh isi folder backend
+    Require all denied
+
+    # Izinkan endpoint AJAX untuk produk, commerce, POS & loyalty
+    <FilesMatch "^(product-actions|commerce-actions|pos-actions|loyalty-actions)\.php$">
+        Require all granted
+    </FilesMatch>
+
+</IfModule>
+
+# Kompatibilitas Apache lama
+<IfModule !mod_authz_core.c>
+
+    Order deny,allow
+    Deny from all
+
+    <FilesMatch "^(product-actions|commerce-actions|pos-actions|loyalty-actions)\.php$">
+        Order deny,allow
+        Allow from all
+    </FilesMatch>
+
+</IfModule>

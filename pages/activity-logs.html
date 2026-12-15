@@ -1,0 +1,69 @@
+<div class="space-y-6">
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div>
+      <h1 class="text-xl font-bold text-slate-900 dark:text-white">Security Audit &amp; Activity Logs</h1>
+      <p class="text-xs text-slate-500">Real-time chronological audit trail for POS transactions, inventory edits, and auth events</p>
+    </div>
+    <button id="btn-export-logs-csv" type="button" class="btn btn-secondary btn-sm">
+      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+      <span>Export Audit CSV</span>
+    </button>
+  </div>
+
+  <div class="card overflow-hidden">
+    <table id="table-activity-logs" class="data-table w-full">
+      <thead>
+        <tr>
+          <th>Timestamp</th>
+          <th>User / Operator</th>
+          <th>Module</th>
+          <th>Activity Details</th>
+          <th>Source</th>
+          <th>Severity</th>
+        </tr>
+      </thead>
+      <tbody id="activity-logs-tbody">
+        <tr data-id="log-01" data-user="dr. Amalia Putri" data-action="Updated Product Price: Retinol Peptide Renewal Serum" data-module="Products" data-ip="Local Browser" data-date="2026-10-02 20:45:10" data-status="Success">
+          <td class="font-mono text-xs text-muted">2026-10-02 20:45:10</td>
+          <td class="font-semibold text-xs text-text">dr. Amalia Putri</td>
+          <td><span class="badge badge-neutral">Products</span></td>
+          <td class="text-xs">Updated Product Price: Retinol Peptide Renewal Serum</td>
+          <td class="text-xs text-muted">Local Browser</td>
+          <td><span class="badge badge-success">Success</span></td>
+        </tr>
+        <tr data-id="log-02" data-user="dr. Amalia Putri" data-action="Changed Order Status to Shipped #ORD-20261002-002" data-module="Orders" data-ip="Local Browser" data-date="2026-10-02 19:50:33" data-status="Success">
+          <td class="font-mono text-xs text-muted">2026-10-02 19:50:33</td>
+          <td class="font-semibold text-xs text-text">dr. Amalia Putri</td>
+          <td><span class="badge badge-neutral">Orders</span></td>
+          <td class="text-xs">Changed Order Status to Shipped #ORD-20261002-002</td>
+          <td class="text-xs text-muted">Local Browser</td>
+          <td><span class="badge badge-success">Success</span></td>
+        </tr>
+        <tr data-id="log-03" data-user="Security Sentinel" data-action="Lock Screen Activated on Idle Timeout" data-module="Authentication" data-ip="Local Browser" data-date="2026-10-02 17:12:04" data-status="Warning">
+          <td class="font-mono text-xs text-muted">2026-10-02 17:12:04</td>
+          <td class="font-semibold text-xs text-text">Security Sentinel</td>
+          <td><span class="badge badge-neutral">Authentication</span></td>
+          <td class="text-xs">Lock Screen Activated on Idle Timeout</td>
+          <td class="text-xs text-muted">Local Browser</td>
+          <td><span class="badge badge-warning">Warning</span></td>
+        </tr>
+        <tr data-id="log-04" data-user="Fauzan Staff" data-action="Exported Monthly Sales Report: October 2026 (CSV)" data-module="Reports" data-ip="Local Browser" data-date="2026-10-01 10:15:20" data-status="Success">
+          <td class="font-mono text-xs text-muted">2026-10-01 10:15:20</td>
+          <td class="font-semibold text-xs text-text">Fauzan Staff</td>
+          <td><span class="badge badge-neutral">Reports</span></td>
+          <td class="text-xs">Exported Monthly Sales Report: October 2026 (CSV)</td>
+          <td class="text-xs text-muted">Local Browser</td>
+          <td><span class="badge badge-success">Success</span></td>
+        </tr>
+        <tr data-id="log-05" data-user="dr. Amalia Putri" data-action="Created New Promotion Code: FLASH1010" data-module="Promotions" data-ip="Local Browser" data-date="2026-09-30 14:02:18" data-status="Success">
+          <td class="font-mono text-xs text-muted">2026-09-30 14:02:18</td>
+          <td class="font-semibold text-xs text-text">dr. Amalia Putri</td>
+          <td><span class="badge badge-neutral">Promotions</span></td>
+          <td class="text-xs">Created New Promotion Code: FLASH1010</td>
+          <td class="text-xs text-muted">Local Browser</td>
+          <td><span class="badge badge-success">Success</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
