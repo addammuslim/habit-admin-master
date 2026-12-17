@@ -2,80 +2,46 @@
 require_once __DIR__ . '/../config/koneksi.php';
 
 $brand_id = (int)($_GET['brand_id'] ?? 1);
-$brand = qOne($conn, "SELECT id, name, index_code FROM brands WHERE id = $brand_id LIMIT 1");
+$brand = qOne($conn, "SELECT id, name FROM brands WHERE id = $brand_id LIMIT 1");
 if (!$brand) {
     echo '<div class="card p-6 text-sm text-[var(--danger)]">Brand tidak ditemukan.</div>';
     exit;
 }
 $items = qAll($conn, "SELECT * FROM brand_galleries WHERE brand_id = $brand_id ORDER BY sort_order ASC, id ASC");
+$extraJson = h(json_encode(['brand_id' => $brand_id, 'reload' => 'pages/brand-gallery.php?brand_id=' . $brand_id], JSON_UNESCAPED_UNICODE));
 ?>
-<div class="space-y-6">
-  <div>
-    <span class="badge badge-primary font-mono">#<?php echo h($brand['index_code'] . ' · ' . $brand['name']); ?></span>
-    <h2 class="text-lg font-extrabold text-[var(--text)] mt-1">Galeri Ruang — <?php echo h($brand['name']); ?></h2>
-    <p class="text-xs text-[var(--muted)]">Kelola foto arsitektur & sudut ruang (`brand_galleries`) khusus untuk <?php echo h($brand['name']); ?>.</p>
+<div class="space-y-5">
+  <div class="card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div>
+      <h2 class="text-lg font-extrabold text-[var(--text)]">Galeri Ruang · <?php echo h($brand['name']); ?></h2>
+      <p class="text-xs text-[var(--muted)]">Foto arsitektur, sudut ruang, dan suasana yang tampil pada halaman detail brand.</p>
+    </div>
+    <button type="button" class="btn btn-primary btn-sm btn-entity-modal" data-entity="brand_gallery" data-extra="<?php echo $extraJson; ?>">
+      + Tambah Foto Galeri
+    </button>
   </div>
 
-  <form class="card ajax-form" data-proses="proses/brand-proses.php" data-reload="pages/brand-gallery.php?brand_id=<?php echo $brand_id; ?>">
-    <input type="hidden" name="action" value="save_brand_gallery">
-    <input type="hidden" name="id" value="0">
-    <input type="hidden" name="brand_id" value="<?php echo $brand_id; ?>">
-
-    <div class="card-header">
-      <h3 class="text-sm font-bold text-[var(--text)]">+ Tambah Foto Galeri</h3>
-      <button type="submit" class="btn btn-primary btn-sm">Simpan Foto</button>
-    </div>
-    <div class="card-body grid grid-cols-1 md:grid-cols-4 gap-3.5">
-      <div>
-        <label class="form-label text-xs">Judul Foto</label>
-        <input type="text" name="title" class="form-input text-xs" required>
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+    <?php if (empty($items)): ?>
+      <div class="card p-8 text-center text-xs text-[var(--muted)] md:col-span-3">Belum ada foto galeri untuk brand ini.</div>
+    <?php else: foreach ($items as $g): ?>
+      <div class="card flex flex-col">
+        <img src="<?php echo h($g['image_url'] ?: '/assets/images/artisan_coffee.jpg'); ?>" alt="<?php echo h($g['title']); ?>" class="w-full h-40 object-cover border-b border-[var(--border)]" onerror="this.src='/assets/images/artisan_coffee.jpg'">
+        <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="badge badge-neutral text-[10px] font-mono"><?php echo h($g['grid_span']); ?></span>
+              <span class="text-[11px] text-[var(--muted)]">Urutan #<?php echo (int)$g['sort_order']; ?></span>
+            </div>
+            <h4 class="text-xs font-bold text-[var(--text)] mt-1.5"><?php echo h($g['title']); ?></h4>
+            <p class="text-[11px] text-[var(--muted)] mt-1"><?php echo h(plainSnippet($g['caption'], 100)); ?></p>
+          </div>
+          <div class="flex items-center justify-end gap-1.5 pt-2 border-t border-[var(--border)]">
+            <button type="button" class="btn btn-secondary btn-sm btn-entity-modal" data-entity="brand_gallery" data-row="<?php echo h(json_encode($g, JSON_UNESCAPED_UNICODE)); ?>" data-extra="<?php echo $extraJson; ?>">Edit</button>
+            <button type="button" class="btn btn-danger btn-sm btn-delete-item" data-proses="proses/brand-proses.php" data-action="delete_brand_gallery" data-id="<?php echo (int)$g['id']; ?>" data-reload="pages/brand-gallery.php?brand_id=<?php echo $brand_id; ?>">Hapus</button>
+          </div>
+        </div>
       </div>
-      <div>
-        <label class="form-label text-xs">Grid Span</label>
-        <select name="grid_span" class="form-select text-xs">
-          <option value="wide">wide (Lebar)</option>
-          <option value="narrow">narrow (Sempit)</option>
-        </select>
-      </div>
-      <div>
-        <label class="form-label text-xs">Urutan</label>
-        <input type="number" name="sort_order" class="form-input text-xs" value="<?php echo count($items) + 1; ?>">
-      </div>
-      <div>
-        <label class="form-label text-xs">URL Gambar</label>
-        <input type="text" name="image_url" class="form-input text-xs" value="/assets/images/artisan_coffee.jpg" required>
-      </div>
-      <div class="md:col-span-4">
-        <label class="form-label text-xs">Caption Foto</label>
-        <input type="text" name="caption" class="form-input text-xs" placeholder="Keterangan singkat suasana ruang">
-      </div>
-    </div>
-  </form>
-
-  <div class="card">
-    <div class="card-header"><h3 class="text-sm font-bold text-[var(--text)]">Daftar Foto Galeri (<?php echo count($items); ?>)</h3></div>
-    <div class="table-container">
-      <table class="data-table">
-        <thead><tr><th>Urutan</th><th>Judul & Caption</th><th>Layout</th><th>URL Gambar</th><th class="text-right">Aksi</th></tr></thead>
-        <tbody>
-          <?php if (empty($items)): ?>
-            <tr><td colspan="5" class="text-center text-xs text-[var(--muted)] py-6">Belum ada foto galeri untuk brand ini.</td></tr>
-          <?php else: foreach ($items as $it): ?>
-            <tr>
-              <td class="font-mono font-bold"><?php echo (int)$it['sort_order']; ?></td>
-              <td>
-                <div class="font-bold text-xs"><?php echo h($it['title']); ?></div>
-                <div class="text-[11px] text-[var(--muted)]"><?php echo h($it['caption']); ?></div>
-              </td>
-              <td><span class="badge badge-neutral"><?php echo h($it['grid_span']); ?></span></td>
-              <td class="text-[11px] font-mono text-[var(--muted)] max-w-xs truncate"><?php echo h($it['image_url']); ?></td>
-              <td class="text-right">
-                <button type="button" class="btn btn-danger btn-sm btn-delete-item" data-proses="proses/brand-proses.php" data-action="delete_brand_gallery" data-id="<?php echo (int)$it['id']; ?>" data-reload="pages/brand-gallery.php?brand_id=<?php echo $brand_id; ?>">Hapus</button>
-              </td>
-            </tr>
-          <?php endforeach; endif; ?>
-        </tbody>
-      </table>
-    </div>
+    <?php endforeach; endif; ?>
   </div>
 </div>

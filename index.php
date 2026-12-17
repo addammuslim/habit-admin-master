@@ -21,24 +21,24 @@ $meta_desc = $web['meta_description'] ?? 'Panel Admin PHP Native + jQuery untuk 
   <link rel="stylesheet" href="assets/css/admin.css">
   <style>
     :root {
-      --primary: #18181b;
-      --primary-hover: #09090b;
-      --primary-light: rgba(24, 24, 27, 0.08);
-      --primary-rgb: 24, 24, 27;
-      --secondary: #b45309;
-      --secondary-light: rgba(180, 83, 9, 0.10);
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-light: rgba(79, 70, 229, 0.10);
+      --primary-rgb: 79, 70, 229;
+      --secondary: #0ea5e9;
+      --secondary-light: rgba(14, 165, 233, 0.10);
     }
     [data-theme="dark"] {
-      --primary: #d97706;
-      --primary-hover: #b45309;
-      --primary-light: rgba(217, 119, 6, 0.18);
-      --primary-rgb: 217, 119, 6;
+      --primary: #6366f1;
+      --primary-hover: #4f46e5;
+      --primary-light: rgba(99, 102, 241, 0.20);
+      --primary-rgb: 99, 102, 241;
     }
   </style>
 </head>
 <body class="min-h-screen antialiased">
   <div id="toast-container" aria-live="polite"></div>
-  <div id="sidebar-backdrop" class="sidebar-backdrop fixed inset-0 z-40 bg-slate-950/60 backdrop-blur-xs"></div>
+  <div id="sidebar-backdrop" class="sidebar-backdrop hidden fixed inset-0 z-40 bg-slate-950/60 backdrop-blur-xs"></div>
 
   <div class="flex min-h-screen">
     <div id="sidebar-slot" class="shrink-0">

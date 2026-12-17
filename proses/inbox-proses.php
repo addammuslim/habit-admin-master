@@ -3,19 +3,21 @@ require_once __DIR__ . '/../config/koneksi.php';
 
 $action = $_POST['action'] ?? ($_GET['action'] ?? '');
 
-// 1. CONTACT TOPICS
+// 1. CONTACT TOPICS (topic_key & sort_order otomatis)
 if ($action === 'save_topic') {
-    $id           = (int)($_POST['id'] ?? 0);
-    $topic_key    = mysqli_real_escape_string($conn, trim($_POST['topic_key'] ?? ''));
-    $label        = mysqli_real_escape_string($conn, trim($_POST['label'] ?? ''));
-    $template     = mysqli_real_escape_string($conn, trim($_POST['template_text'] ?? ''));
-    $sort_order   = (int)($_POST['sort_order'] ?? 1);
-    $is_active    = isset($_POST['is_active']) && $_POST['is_active'] == '1' ? 1 : 0;
+    $id         = (int)($_POST['id'] ?? 0);
+    $rawLabel   = trim($_POST['label'] ?? '');
+    if ($rawLabel === '') jsonOut(false, 'Label topik wajib diisi.');
 
-    if ($topic_key === '' || $label === '') jsonOut(false, 'Kode topik dan label wajib diisi.');
+    $topic_key  = mysqli_real_escape_string($conn, slugifyText($rawLabel));
+    $label      = mysqli_real_escape_string($conn, $rawLabel);
+    $template   = mysqli_real_escape_string($conn, cleanRichHtml($_POST['template_text'] ?? ''));
+    $is_active  = isset($_POST['is_active']) && $_POST['is_active'] == '1' ? 1 : 0;
+
     if ($id > 0) {
-        mysqli_query($conn, "UPDATE contact_topics SET topic_key='$topic_key', label='$label', template_text='$template', sort_order=$sort_order, is_active=$is_active WHERE id=$id");
+        mysqli_query($conn, "UPDATE contact_topics SET label='$label', template_text='$template', is_active=$is_active WHERE id=$id");
     } else {
+        $sort_order = nextSortOrder($conn, 'contact_topics');
         mysqli_query($conn, "INSERT INTO contact_topics (topic_key, label, template_text, sort_order, is_active) VALUES ('$topic_key','$label','$template',$sort_order,$is_active)");
     }
     jsonOut(true, 'Topik kontak berhasil disimpan.');

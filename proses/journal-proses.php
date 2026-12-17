@@ -19,47 +19,90 @@ if ($action === 'get_journal_detail') {
 }
 
 if ($action === 'save_journal') {
-    $id                  = (int)($_POST['id'] ?? 0);
-    $slug                = mysqli_real_escape_string($conn, trim($_POST['slug'] ?? ''));
-    $index_code          = mysqli_real_escape_string($conn, trim($_POST['index_code'] ?? '07'));
-    $category            = ($_POST['category'] ?? 'ruang') === 'rasa' ? 'rasa' : 'ruang';
-    $category_label      = mysqli_real_escape_string($conn, trim($_POST['category_label'] ?? ($category === 'rasa' ? 'Dapur & Rasa' : 'Ruang & Arsitektur')));
-    $brand_tag           = mysqli_real_escape_string($conn, trim($_POST['brand_tag'] ?? 'Habit Group'));
-    $title               = mysqli_real_escape_string($conn, trim($_POST['title'] ?? ''));
-    $subtitle            = mysqli_real_escape_string($conn, trim($_POST['subtitle'] ?? ''));
-    $excerpt             = mysqli_real_escape_string($conn, trim($_POST['excerpt'] ?? ''));
-    $location_label      = mysqli_real_escape_string($conn, trim($_POST['location_label'] ?? 'Sukabumi'));
-    $published_date      = mysqli_real_escape_string($conn, trim($_POST['published_date'] ?? date('Y-m-d')));
-    $published_date_lbl  = mysqli_real_escape_string($conn, trim($_POST['published_date_label'] ?? date('d M Y')));
-    $read_time           = mysqli_real_escape_string($conn, trim($_POST['read_time'] ?? '4 mnt baca'));
-    $author_name         = mysqli_real_escape_string($conn, trim($_POST['author_name'] ?? 'Nadia Kusuma'));
-    $author_role         = mysqli_real_escape_string($conn, trim($_POST['author_role'] ?? 'Editorial Team'));
-    $author_photo        = mysqli_real_escape_string($conn, trim($_POST['author_photo'] ?? '/assets/images/admin_avatar.jpg'));
-    $cover_image         = mysqli_real_escape_string($conn, trim($_POST['cover_image'] ?? '/assets/images/artisan_coffee.jpg'));
-    $opening_paragraphs  = mysqli_real_escape_string($conn, trim($_POST['opening_paragraphs'] ?? ''));
-    $pull_quote          = mysqli_real_escape_string($conn, trim($_POST['pull_quote'] ?? ''));
-    $pull_quote_cite     = mysqli_real_escape_string($conn, trim($_POST['pull_quote_cite'] ?? ''));
-    $home_slot           = in_array($_POST['home_slot'] ?? 'none', ['lead', 'pair', 'none'], true) ? $_POST['home_slot'] : 'none';
-    $status              = ($_POST['status'] ?? 'published') === 'draft' ? 'draft' : 'published';
+    $id        = (int)($_POST['id'] ?? 0);
+    $existing  = $id > 0 ? qOne($conn, "SELECT * FROM journals WHERE id = $id LIMIT 1") : null;
+    $rawTitle  = trim($_POST['title'] ?? '');
+    if ($rawTitle === '') jsonOut(false, 'Judul artikel wajib diisi.');
 
-    if ($slug === '' || $title === '') jsonOut(false, 'Slug dan judul journal wajib diisi.');
+    $category       = ($_POST['category'] ?? 'ruang') === 'rasa' ? 'rasa' : 'ruang';
+    $category_label = $category === 'rasa' ? 'Dapur & Rasa' : 'Ruang & Arsitektur';
+
+    // Relasi Brand -> brand_tag otomatis
+    $brand_id_raw = trim($_POST['brand_id'] ?? '');
+    $brand_id_sql = $brand_id_raw !== '' && (int)$brand_id_raw > 0 ? (int)$brand_id_raw : 'NULL';
+    $brand_tag_val = 'Habit Group';
+    if ($brand_id_sql !== 'NULL') {
+        $bRow = qOne($conn, "SELECT name FROM brands WHERE id = $brand_id_sql LIMIT 1");
+        if ($bRow && !empty($bRow['name'])) {
+            $brand_tag_val = $bRow['name'];
+        }
+    }
+
+    // Relasi Penerbit / Author -> admin_users aktif di session
+    $admin = currentAdminUser($conn);
+    $author_user_id = $existing && !empty($existing['author_user_id']) ? (int)$existing['author_user_id'] : (int)$admin['id'];
+    $authorRow = qOne($conn, "SELECT id, full_name, role FROM admin_users WHERE id = $author_user_id LIMIT 1") ?: $admin;
+    $author_name_val  = $authorRow['full_name'] ?: 'Admin Habit Group';
+    $author_role_val  = ucfirst((string)($authorRow['role'] ?? 'editor')) . ' · Habit Group';
+    $author_photo_val = '/assets/images/admin_avatar.jpg';
+
+    // Auto tanggal publish & read time
+    $pubDateVal = ($existing && !empty($existing['published_date'])) ? $existing['published_date'] : date('Y-m-d');
+    $dateParts  = indonesianDateParts($pubDateVal);
+    $pubDateLbl = $dateParts['full_date_label'];
+
+    $rawOpening = cleanRichHtml($_POST['opening_paragraphs'] ?? '');
+    $read_time_val = calcReadTime($rawOpening);
+
+    $rawExcerpt = cleanRichHtml($_POST['excerpt'] ?? '');
+    if (trim(strip_tags($rawExcerpt)) === '') {
+        $rawExcerpt = plainSnippet($rawOpening, 165);
+    }
+
+    $rawPullQuote = trim($_POST['pull_quote'] ?? '');
+    $pullCiteVal  = $rawPullQuote !== '' ? ($author_name_val . ' · ' . $brand_tag_val) : '';
+
+    $slugVal      = uniqueSlug($conn, 'journals', $rawTitle, $id);
+    $indexCodeVal = $existing ? $existing['index_code'] : nextIndexCode($conn, 'journals');
+
+    $slug               = mysqli_real_escape_string($conn, $slugVal);
+    $index_code         = mysqli_real_escape_string($conn, $indexCodeVal);
+    $cat_lbl_sql        = mysqli_real_escape_string($conn, $category_label);
+    $brand_tag          = mysqli_real_escape_string($conn, $brand_tag_val);
+    $title              = mysqli_real_escape_string($conn, $rawTitle);
+    $subtitle           = mysqli_real_escape_string($conn, trim($_POST['subtitle'] ?? ''));
+    $excerpt            = mysqli_real_escape_string($conn, $rawExcerpt);
+    $location_label     = mysqli_real_escape_string($conn, trim($_POST['location_label'] ?? 'Sukabumi'));
+    $published_date     = mysqli_real_escape_string($conn, $pubDateVal);
+    $published_date_lbl = mysqli_real_escape_string($conn, $pubDateLbl);
+    $read_time          = mysqli_real_escape_string($conn, $read_time_val);
+    $author_name        = mysqli_real_escape_string($conn, $author_name_val);
+    $author_role        = mysqli_real_escape_string($conn, $author_role_val);
+    $author_photo       = mysqli_real_escape_string($conn, $author_photo_val);
+    $cover_image        = mysqli_real_escape_string($conn, handleImageUpload('cover_image_file', $_POST['cover_image'] ?? ($existing['cover_image'] ?? '/assets/images/artisan_coffee.jpg')));
+    $opening_paragraphs = mysqli_real_escape_string($conn, $rawOpening);
+    $pull_quote         = mysqli_real_escape_string($conn, $rawPullQuote);
+    $pull_quote_cite    = mysqli_real_escape_string($conn, $pullCiteVal);
+    $home_slot          = in_array($_POST['home_slot'] ?? 'none', ['lead', 'pair', 'none'], true) ? $_POST['home_slot'] : 'none';
+    $status             = ($_POST['status'] ?? 'published') === 'draft' ? 'draft' : 'published';
 
     if ($id > 0) {
         $sql = "UPDATE journals SET
-            slug='$slug', index_code='$index_code', category='$category', category_label='$category_label',
-            brand_tag='$brand_tag', title='$title', subtitle='$subtitle', excerpt='$excerpt',
-            location_label='$location_label', published_date='$published_date', published_date_label='$published_date_lbl',
-            read_time='$read_time', author_name='$author_name', author_role='$author_role', author_photo='$author_photo',
+            slug='$slug', category='$category', category_label='$cat_lbl_sql',
+            brand_id=$brand_id_sql, brand_tag='$brand_tag', author_user_id=$author_user_id,
+            title='$title', subtitle='$subtitle', excerpt='$excerpt',
+            location_label='$location_label', read_time='$read_time',
+            author_name='$author_name', author_role='$author_role', author_photo='$author_photo',
             cover_image='$cover_image', opening_paragraphs='$opening_paragraphs', pull_quote='$pull_quote',
             pull_quote_cite='$pull_quote_cite', home_slot='$home_slot', status='$status'
             WHERE id=$id";
     } else {
         $sql = "INSERT INTO journals (
-            slug, index_code, category, category_label, brand_tag, title, subtitle, excerpt,
+            slug, index_code, category, category_label, brand_id, brand_tag, author_user_id, title, subtitle, excerpt,
             location_label, published_date, published_date_label, read_time, author_name, author_role,
             author_photo, cover_image, opening_paragraphs, pull_quote, pull_quote_cite, home_slot, status
         ) VALUES (
-            '$slug', '$index_code', '$category', '$category_label', '$brand_tag', '$title', '$subtitle', '$excerpt',
+            '$slug', '$index_code', '$category', '$cat_lbl_sql', $brand_id_sql, '$brand_tag', $author_user_id, '$title', '$subtitle', '$excerpt',
             '$location_label', '$published_date', '$published_date_lbl', '$read_time', '$author_name', '$author_role',
             '$author_photo', '$cover_image', '$opening_paragraphs', '$pull_quote', '$pull_quote_cite', '$home_slot', '$status'
         )";
@@ -79,14 +122,15 @@ if ($action === 'delete_journal') {
 if ($action === 'save_journal_section') {
     $id         = (int)($_POST['id'] ?? 0);
     $journal_id = (int)($_POST['journal_id'] ?? 0);
-    $idx        = mysqli_real_escape_string($conn, trim($_POST['section_index'] ?? '01'));
     $heading    = mysqli_real_escape_string($conn, trim($_POST['heading'] ?? ''));
-    $body       = mysqli_real_escape_string($conn, trim($_POST['body_paragraphs'] ?? ''));
-    $sort       = (int)($_POST['sort_order'] ?? 1);
+    $body       = mysqli_real_escape_string($conn, cleanRichHtml($_POST['body_paragraphs'] ?? ''));
     if ($journal_id <= 0 || $heading === '') jsonOut(false, 'Heading sub-bagian wajib diisi.');
+
     if ($id > 0) {
-        mysqli_query($conn, "UPDATE journal_sections SET section_index='$idx', heading='$heading', body_paragraphs='$body', sort_order=$sort WHERE id=$id AND journal_id=$journal_id");
+        mysqli_query($conn, "UPDATE journal_sections SET heading='$heading', body_paragraphs='$body' WHERE id=$id AND journal_id=$journal_id");
     } else {
+        $idx  = mysqli_real_escape_string($conn, nextIndexCode($conn, 'journal_sections', "journal_id = $journal_id"));
+        $sort = nextSortOrder($conn, 'journal_sections', "journal_id = $journal_id");
         mysqli_query($conn, "INSERT INTO journal_sections (journal_id, section_index, heading, body_paragraphs, sort_order) VALUES ($journal_id,'$idx','$heading','$body',$sort)");
     }
     jsonOut(true, 'Sub-bagian journal disimpan.');
@@ -98,15 +142,16 @@ if ($action === 'delete_journal_section') {
 }
 
 if ($action === 'save_journal_point') {
-    $id          = (int)($_POST['id'] ?? 0);
-    $journal_id  = (int)($_POST['journal_id'] ?? 0);
-    $point_index = mysqli_real_escape_string($conn, trim($_POST['point_index'] ?? '01'));
-    $point_text  = mysqli_real_escape_string($conn, trim($_POST['point_text'] ?? ''));
-    $sort        = (int)($_POST['sort_order'] ?? 1);
+    $id         = (int)($_POST['id'] ?? 0);
+    $journal_id = (int)($_POST['journal_id'] ?? 0);
+    $point_text = mysqli_real_escape_string($conn, trim($_POST['point_text'] ?? ''));
     if ($journal_id <= 0 || $point_text === '') jsonOut(false, 'Isi poin ringkas wajib diisi.');
+
     if ($id > 0) {
-        mysqli_query($conn, "UPDATE journal_key_points SET point_index='$point_index', point_text='$point_text', sort_order=$sort WHERE id=$id AND journal_id=$journal_id");
+        mysqli_query($conn, "UPDATE journal_key_points SET point_text='$point_text' WHERE id=$id AND journal_id=$journal_id");
     } else {
+        $point_index = mysqli_real_escape_string($conn, nextIndexCode($conn, 'journal_key_points', "journal_id = $journal_id"));
+        $sort        = nextSortOrder($conn, 'journal_key_points', "journal_id = $journal_id");
         mysqli_query($conn, "INSERT INTO journal_key_points (journal_id, point_index, point_text, sort_order) VALUES ($journal_id,'$point_index','$point_text',$sort)");
     }
     jsonOut(true, 'Key point journal disimpan.');

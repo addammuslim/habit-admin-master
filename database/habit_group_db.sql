@@ -706,7 +706,9 @@ CREATE TABLE `journals` (
   `index_code` VARCHAR(10) NOT NULL,
   `category` ENUM('ruang','rasa') NOT NULL,
   `category_label` VARCHAR(80) NOT NULL,
+  `brand_id` INT UNSIGNED NULL DEFAULT NULL,
   `brand_tag` VARCHAR(120) NOT NULL,
+  `author_user_id` INT UNSIGNED NULL DEFAULT 1,
   `title` VARCHAR(220) NOT NULL,
   `subtitle` TEXT NOT NULL,
   `excerpt` TEXT NOT NULL,
@@ -718,7 +720,7 @@ CREATE TABLE `journals` (
   `author_role` VARCHAR(140) NOT NULL,
   `author_photo` VARCHAR(255) NOT NULL,
   `cover_image` VARCHAR(255) NOT NULL,
-  `opening_paragraphs` TEXT NOT NULL COMMENT 'Pisahkan antar paragraf dengan dua newline (\\n\\n)',
+  `opening_paragraphs` TEXT NOT NULL COMMENT 'Konten HTML rich text atau paragraf pembuka',
   `pull_quote` TEXT NULL DEFAULT NULL,
   `pull_quote_cite` VARCHAR(160) NULL DEFAULT NULL,
   `home_slot` ENUM('lead','pair','none') NOT NULL DEFAULT 'none',
@@ -726,7 +728,9 @@ CREATE TABLE `journals` (
   `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
-  UNIQUE KEY `uq_journal_slug` (`slug`)
+  UNIQUE KEY `uq_journal_slug` (`slug`),
+  CONSTRAINT `fk_journal_brand` FOREIGN KEY (`brand_id`) REFERENCES `brands`(`id`) ON DELETE SET NULL,
+  CONSTRAINT `fk_journal_author` FOREIGN KEY (`author_user_id`) REFERENCES `admin_users`(`id`) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `journal_sections` (
@@ -761,72 +765,72 @@ CREATE TABLE `journal_key_points` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 INSERT INTO `journals` (
-  `id`, `slug`, `index_code`, `category`, `category_label`, `brand_tag`, `title`, `subtitle`, `excerpt`,
+  `id`, `slug`, `index_code`, `category`, `category_label`, `brand_id`, `brand_tag`, `author_user_id`, `title`, `subtitle`, `excerpt`,
   `location_label`, `published_date`, `published_date_label`, `read_time`,
   `author_name`, `author_role`, `author_photo`, `cover_image`,
   `opening_paragraphs`, `pull_quote`, `pull_quote_cite`, `home_slot`, `status`
 ) VALUES
-(1, 'ruang-ketiga-gen-z', '01', 'ruang', 'Ruang & Arsitektur', 'Someware Coffee · Riset Ruang',
+(1, 'ruang-ketiga-gen-z', '01', 'ruang', 'Ruang & Arsitektur', 1, 'Someware Coffee · Riset Ruang', 1,
  'Mengapa Generasi Z Memilih Ruang Ketiga yang Punya Karakter',
  'Mengamati bagaimana pencahayaan alami, material mentah, dan sirkulasi udara di kaki Gunung Gede membentuk ruang berkumpul baru di Sukabumi.',
  'Tempat berkumpul kini dinilai dari keberanian material arsitektur, tata cahaya, dan keaslian identitasnya.',
  'Selabintana, Sukabumi', '2026-11-18', '18 Nov 2026', '5 mnt baca',
- 'Nadia Kusuma', 'Creative Director, Habit Group', '/src/assets/images/team_nadia_kusuma_1797243796067.jpg',
+ 'Super Admin Habit Group', 'Superadmin · Habit Group', '/assets/images/admin_avatar.jpg',
  '/src/assets/images/gallery_someware_event_1797177559092.jpg',
- 'Di Sukabumi dan kota-kota kreatif sekitarnya, generasi muda tidak sekadar singgah—mereka memilih ruang yang mencerminkan ritme hidup dan suasana hati hari itu. Itulah alasan setiap brand di bawah Habit Group tidak pernah dibuat seragam.\n\nBagi kami, konsistensi bukan berarti menyamakan warna cat semua cabang. Konsistensi Habit Group terletak pada standar pelayanan tim, kejujuran bahan baku, dan ketenangan akustik saat tamu datang.',
+ '<p>Di Sukabumi dan kota-kota kreatif sekitarnya, generasi muda tidak sekadar singgah—mereka memilih ruang yang mencerminkan ritme hidup dan suasana hati hari itu. Itulah alasan setiap brand di bawah Habit Group tidak pernah dibuat seragam.</p><p>Bagi kami, konsistensi bukan berarti menyamakan warna cat semua cabang. Konsistensi Habit Group terletak pada standar pelayanan tim, kejujuran bahan baku, dan ketenangan akustik saat tamu datang.</p>',
  '“Konsistensi bukan berarti menyamakan warna cat semua tempat—melainkan merawat rasa pulang setiap kali tamu melangkah masuk.”',
- 'Nadia Kusuma, Someware Coffee · Riset Ruang', 'lead', 'published'),
+ 'Super Admin Habit Group · Someware Coffee', 'lead', 'published'),
 
-(2, 'adonan-brioche-penatu', '02', 'rasa', 'Dapur & Rasa', 'Toko Donat Penatu · Dapur Artisan',
+(2, 'adonan-brioche-penatu', '02', 'rasa', 'Dapur & Rasa', 6, 'Toko Donat Penatu · Dapur Artisan', 1,
  'Di Balik Fermentasi 24 Jam & Dapur Kaca Terbuka',
  'Bagaimana teknik ragi lambat dan transparansi dapur terbuka membangun kepercayaan tamu di jantung koridor Capitol Sukabumi.',
  'Bagaimana teknik ragi lambat dan transparansi dapur terbuka membangun kepercayaan tamu terhadap produk artisan.',
  'Jl. Mayawati No. 59, Sukabumi', '2026-11-04', '04 Nov 2026', '4 mnt baca',
- 'Raka Darmawan', 'Culinary Operations Director', '/src/assets/images/team_raka_darmawan_1797243798008.jpg',
+ 'Super Admin Habit Group', 'Superadmin · Habit Group', '/assets/images/admin_avatar.jpg',
  '/src/assets/images/gallery_penatu_kitchen_1797177561066.jpg',
- 'Membawa kembali ingatan akan toko penatu lawas di Jalan Mayawati ke dalam bentuk toko donat artisan menuntut ketelitian tinggi pada proses produksi.\n\nDengan fermentasi dingin 24 jam dan dapur kaca terbuka, setiap tamu bisa menyaksikan sendiri adonan dibentuk dan diberi glasir segar.',
+ '<p>Membawa kembali ingatan akan toko penatu lawas di Jalan Mayawati ke dalam bentuk toko donat artisan menuntut ketelitian tinggi pada proses produksi.</p><p>Dengan fermentasi dingin 24 jam dan dapur kaca terbuka, setiap tamu bisa menyaksikan sendiri adonan dibentuk dan diberi glasir segar.</p>',
  '“Kejujuran rasa paling mudah dirasakan ketika tamu melihat langsung bagaimana makanan mereka dibuat.”',
- 'Raka Darmawan, Toko Donat Penatu', 'pair', 'published'),
+ 'Super Admin Habit Group · Toko Donat Penatu', 'pair', 'published'),
 
-(3, 'resep-kremes-toean-ajam', '03', 'rasa', 'Dapur & Rasa', 'RM. TOEAN AJAM · Kuliner Warisan',
+(3, 'resep-kremes-toean-ajam', '03', 'rasa', 'Dapur & Rasa', 4, 'RM. TOEAN AJAM · Kuliner Warisan', 1,
  'Merawat Resep Warisan Kuliner di Tengah Gaya Hidup Modern',
  'Mengolah bumbu ungkep tradisional dengan presisi dapur modern di Jalan Surya Kencana agar cita rasa rumahan tetap dicintai penikmat muda.',
  'Mengolah bumbu ungkep tradisional dengan presisi dapur modern agar warisan rasa rumahan tetap dicintai penikmat muda.',
  'Jl. Surya Kencana No. 82, Cikole', '2026-10-21', '21 Okt 2026', '5 mnt baca',
- 'Raka Darmawan', 'Culinary Operations Director', '/src/assets/images/team_raka_darmawan_1797243798008.jpg',
+ 'Super Admin Habit Group', 'Superadmin · Habit Group', '/assets/images/admin_avatar.jpg',
  '/src/assets/images/gallery_toean_interior_1797177560876.jpg',
- 'Menjaga resep warisan keluarga agar tetap relevan di tengah tren kuliner cepat saji bukanlah tugas yang instan.\n\nDi RM. TOEAN AJAM, seluruh bumbu rempah segar digiling setiap pagi dan diungkep perlahan.',
+ '<p>Menjaga resep warisan keluarga agar tetap relevan di tengah tren kuliner cepat saji bukanlah tugas yang instan.</p><p>Di RM. TOEAN AJAM, seluruh bumbu rempah segar digiling setiap pagi dan diungkep perlahan.</p>',
  '“Hidangan rumahan tidak pernah ketinggalan zaman jika dirawat dengan standar dapur yang konsisten.”',
- 'Raka Darmawan, RM. TOEAN AJAM', 'pair', 'published'),
+ 'Super Admin Habit Group · RM. TOEAN AJAM', 'pair', 'published'),
 
-(4, 'arsitektur-bambu-sukabumi', '04', 'ruang', 'Ruang & Arsitektur', 'Ulin Ka Lebak · Arsitektur',
+(4, 'arsitektur-bambu-sukabumi', '04', 'ruang', 'Ruang & Arsitektur', 3, 'Ulin Ka Lebak · Arsitektur', 1,
  'Arsitektur Bambu & Hamparan Sawah di Cikiray, Sukabumi',
  'Bekerja sama dengan perajin lokal mendirikan struktur bambu petung yang memeluk arah angin persawahan Cisaat tanpa merusak kontur alami lahan.',
  'Bekerja sama dengan perajin lokal mendirikan struktur bambu yang memeluk angin persawahan Cisaat.',
  'Cikiray, Cisaat, Sukabumi', '2026-10-09', '09 Okt 2026', '4 mnt baca',
- 'Tara Maheswari', 'Head of Spatial Architecture', '/src/assets/images/team_tara_maheswari_1797243797157.jpg',
+ 'Super Admin Habit Group', 'Superadmin · Habit Group', '/assets/images/admin_avatar.jpg',
  '/src/assets/images/gallery_ulin_picnic_1797177560625.jpg',
- 'Membangun di tengah lembah persawahan Cisaat menuntut pendekatan arsitektur yang menghormati kontur tanah dan irigasi desa.',
+ '<p>Membangun di tengah lembah persawahan Cisaat menuntut pendekatan arsitektur yang menghormati kontur tanah dan irigasi desa.</p>',
  NULL, NULL, 'none', 'published'),
 
-(5, 'ritual-kopi-pagi-bhayangkara', '05', 'rasa', 'Dapur & Rasa', 'Habbit Coffee · Komunitas',
+(5, 'ritual-kopi-pagi-bhayangkara', '05', 'rasa', 'Dapur & Rasa', 2, 'Habbit Coffee · Komunitas', 1,
  'Ritual Kopi Pagi di Koridor Bhayangkara & Budaya Lari Sukabumi',
  'Bagaimana bukaan bar sejak pukul tujuh pagi mengubah Habbit Coffee menjadi titik temu pelari pagi, pesepeda, dan pekerja kreatif kota.',
  'Dari satu cangkir espresso pagi di Jl. Bhayangkara, lahir rutinitas sehat komunitas lari akhir pekan dan ruang singgah produktif.',
  'Jl. Bhayangkara No. 91, Sukabumi', '2026-09-26', '26 Sep 2026', '4 mnt baca',
- 'Raka Kusuma', 'Chief Executive Officer', '/src/assets/images/team_raka_kusuma_1797243797949.jpg',
+ 'Super Admin Habit Group', 'Superadmin · Habit Group', '/assets/images/admin_avatar.jpg',
  '/src/assets/images/gallery_habbit_morning_1797177560396.jpg',
- 'Sejak hari pertama Habbit Coffee dibuka pukul tujuh pagi di Jalan Bhayangkara, pola interaksi tamu berubah menjadi lebih hangat dan aktif.',
+ '<p>Sejak hari pertama Habbit Coffee dibuka pukul tujuh pagi di Jalan Bhayangkara, pola interaksi tamu berubah menjadi lebih hangat dan aktif.</p>',
  NULL, NULL, 'none', 'published'),
 
-(6, 'ketenangan-tropis-selabintana', '06', 'ruang', 'Ruang & Arsitektur', 'Villa Like Ubud · Hospitality',
+(6, 'ketenangan-tropis-selabintana', '06', 'ruang', 'Ruang & Arsitektur', 5, 'Villa Like Ubud · Hospitality', 1,
  'Menciptakan Ketenangan Tropis di Lereng Gunung Gede, Selabintana',
  'Merancang Villa Like Ubud agar tamu merasakan keheningan arsitektur tropis Bali yang menyatu harmonis dengan udara pegunungan Sukabumi.',
  'Memadukan batu alam, kolam air tenang, dan lanskap kabut pagi Selabintana untuk pengalaman istirahat menyeluruh.',
  'Selabintana, Kab. Sukabumi', '2026-09-12', '12 Sep 2026', '5 mnt baca',
- 'Tara Maheswari', 'Head of Spatial Architecture', '/src/assets/images/team_tara_maheswari_1797243797157.jpg',
+ 'Super Admin Habit Group', 'Superadmin · Habit Group', '/assets/images/admin_avatar.jpg',
  '/src/assets/images/gallery_villa_wellness_1797177559946.jpg',
- 'Ketenangan ruang menginap tidak harus jauh dari kota besar. Lereng Selabintana menawarkan kabut pagi dan suhu sejuk yang ideal untuk vila berkonsep sanctuary.',
+ '<p>Ketenangan ruang menginap tidak harus jauh dari kota besar. Lereng Selabintana menawarkan kabut pagi dan suhu sejuk yang ideal untuk vila berkonsep sanctuary.</p>',
  NULL, NULL, 'none', 'published');
 
 INSERT INTO `journal_sections` (`journal_id`, `section_index`, `heading`, `body_paragraphs`, `sort_order`) VALUES
@@ -856,6 +860,7 @@ CREATE TABLE `news_events` (
   `category_label` VARCHAR(120) NOT NULL,
   `brand_id` INT UNSIGNED NULL DEFAULT NULL,
   `brand_name` VARCHAR(140) NOT NULL,
+  `created_by_user_id` INT UNSIGNED NULL DEFAULT 1,
   `title` VARCHAR(220) NOT NULL,
   `summary` TEXT NOT NULL,
   `body_paragraphs` TEXT NOT NULL,
@@ -881,7 +886,8 @@ CREATE TABLE `news_events` (
   `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
   UNIQUE KEY `uq_news_slug` (`slug`),
-  CONSTRAINT `fk_news_brand` FOREIGN KEY (`brand_id`) REFERENCES `brands`(`id`) ON DELETE SET NULL
+  CONSTRAINT `fk_news_brand` FOREIGN KEY (`brand_id`) REFERENCES `brands`(`id`) ON DELETE SET NULL,
+  CONSTRAINT `fk_news_author` FOREIGN KEY (`created_by_user_id`) REFERENCES `admin_users`(`id`) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `news_event_highlights` (
@@ -1016,6 +1022,7 @@ CREATE TABLE `careers` (
   `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
   `slug` VARCHAR(100) NOT NULL,
   `department` ENUM('coffee','kitchen','hospitality','hq') NOT NULL,
+  `brand_id` INT UNSIGNED NULL DEFAULT NULL,
   `brand_label` VARCHAR(140) NOT NULL,
   `employment_type` VARCHAR(80) NOT NULL DEFAULT 'Full-time',
   `title` VARCHAR(160) NOT NULL,
@@ -1026,7 +1033,8 @@ CREATE TABLE `careers` (
   `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
-  UNIQUE KEY `uq_career_slug` (`slug`)
+  UNIQUE KEY `uq_career_slug` (`slug`),
+  CONSTRAINT `fk_career_brand` FOREIGN KEY (`brand_id`) REFERENCES `brands`(`id`) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `career_requirements` (
@@ -1038,11 +1046,11 @@ CREATE TABLE `career_requirements` (
   CONSTRAINT `fk_creq_career` FOREIGN KEY (`career_id`) REFERENCES `careers`(`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-INSERT INTO `careers` (`id`, `slug`, `department`, `brand_label`, `employment_type`, `title`, `summary`, `location`, `is_open`, `sort_order`) VALUES
-(1, 'senior-barista-sensory-lead', 'coffee', 'Someware & Habbit Coffee', 'Full-time', 'Senior Barista & Sensory Lead', 'Memimpin kalibrasi ekstraksi harian, riset biji sangrai, serta pembinaan barista baru di koridor Bhayangkara dan Selabintana.', 'Sukabumi', 1, 1),
-(2, 'artisan-baker-kitchen-rnd', 'kitchen', 'Toko Donat Penatu & Culinary', 'Full-time', 'Artisan Baker & Kitchen R&D', 'Mengelola fermentasi adonan 24 jam serta riset pengembangan rasa lintas dapur brand kuliner kami.', 'Kota Sukabumi', 1, 2),
-(3, 'visual-director-storyteller', 'hq', 'Habit Group HQ', 'Full-time · Hybrid', 'Visual Director & Storyteller', 'Merancang narasi fotografi editorial, kampanye visual, dan arah artistik untuk seluruh Our Brands.', 'Sukabumi', 1, 3),
-(4, 'guest-experience-sanctuary-manager', 'hospitality', 'Divisi Vila & Ruang Alam', 'Full-time', 'Guest Experience & Sanctuary Manager', 'Memastikan standar penerimaan tamu di jaringan vila dan destinasi alam berjalan hangat dan tertata rapi.', 'Selabintana & Cisaat, Sukabumi', 1, 4);
+INSERT INTO `careers` (`id`, `slug`, `department`, `brand_id`, `brand_label`, `employment_type`, `title`, `summary`, `location`, `is_open`, `sort_order`) VALUES
+(1, 'senior-barista-sensory-lead', 'coffee', 2, 'Habbit Coffee', 'Full-time', 'Senior Barista & Sensory Lead', '<p>Memimpin kalibrasi ekstraksi harian, riset biji sangrai, serta pembinaan barista baru di koridor Bhayangkara dan Selabintana.</p>', 'Sukabumi', 1, 1),
+(2, 'artisan-baker-kitchen-rnd', 'kitchen', 6, 'Toko Donat Penatu', 'Full-time', 'Artisan Baker & Kitchen R&D', '<p>Mengelola fermentasi adonan 24 jam serta riset pengembangan rasa lintas dapur brand kuliner kami.</p>', 'Kota Sukabumi', 1, 2),
+(3, 'visual-director-storyteller', 'hq', NULL, 'Habit Group HQ', 'Full-time · Hybrid', 'Visual Director & Storyteller', '<p>Merancang narasi fotografi editorial, kampanye visual, dan arah artistik untuk seluruh Our Brands.</p>', 'Sukabumi', 1, 3),
+(4, 'guest-experience-sanctuary-manager', 'hospitality', 5, 'Villa Like Ubud', 'Full-time', 'Guest Experience & Sanctuary Manager', '<p>Memastikan standar penerimaan tamu di jaringan vila dan destinasi alam berjalan hangat dan tertata rapi.</p>', 'Selabintana & Cisaat, Sukabumi', 1, 4);
 
 INSERT INTO `career_requirements` (`career_id`, `requirement_text`, `sort_order`) VALUES
 (1, 'Pengalaman minimal 2 tahun di specialty coffee bar', 1),
