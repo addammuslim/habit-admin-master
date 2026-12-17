@@ -1,0 +1,20 @@
+{
+  "name": "habit-group-cms",
+  "version": "1.0.0",
+  "description": "Habit Group Indonesia CMS — PHP Native + MySQLi + jQuery (with Node.js preview server)",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node --check server.js && node --check src/habitDb.js && node --check src/previewRenderer.js",
+    "lint": "node --check server.js && node --check src/habitDb.js && node --check src/previewRenderer.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "express-session": "^1.18.1",
+    "multer": "^1.4.5-lts.1"
+  }
+}
